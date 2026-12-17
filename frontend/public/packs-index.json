@@ -2063,7 +2063,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "1V.png"
+            "pair": "1V.png",
+            "cells": [
+              "ssb",
+              "bsb",
+              "bss"
+            ]
           },
           {
             "name": "1V.png",
@@ -2071,7 +2076,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "1R.png"
+            "pair": "1R.png",
+            "cells": [
+              "sbb",
+              "sbb",
+              "sbb"
+            ]
           },
           {
             "name": "2R.png",
@@ -2079,7 +2089,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "2V.png"
+            "pair": "2V.png",
+            "cells": [
+              "ssb",
+              "bsb",
+              "bss"
+            ]
           },
           {
             "name": "2V.png",
@@ -2095,7 +2110,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "3V.png"
+            "pair": "3V.png",
+            "cells": [
+              "bsb",
+              "bsb",
+              "bsb"
+            ]
           },
           {
             "name": "3V.png",
@@ -2111,7 +2131,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "4V.png"
+            "pair": "4V.png",
+            "cells": [
+              "bsb",
+              "bsb",
+              "bsb"
+            ]
           },
           {
             "name": "4V.png",
@@ -2127,7 +2152,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "5V.png"
+            "pair": "5V.png",
+            "cells": [
+              "bbb",
+              "sss",
+              "bsb"
+            ]
           },
           {
             "name": "5V.png",
@@ -2143,7 +2173,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "6V.png"
+            "pair": "6V.png",
+            "cells": [
+              "sss",
+              "sbs",
+              "sss"
+            ]
           },
           {
             "name": "6V.png",
@@ -2151,7 +2186,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "6R.png"
+            "pair": "6R.png",
+            "cells": [
+              "sbb",
+              "sss",
+              "bbs"
+            ]
           },
           {
             "name": "7R.png",
@@ -2159,7 +2199,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "7V.png"
+            "pair": "7V.png",
+            "cells": [
+              "bbb",
+              "bss",
+              "bsb"
+            ]
           },
           {
             "name": "7V.png",
@@ -2175,7 +2220,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "8V.png"
+            "pair": "8V.png",
+            "cells": [
+              "bbb",
+              "sss",
+              "bsb"
+            ]
           },
           {
             "name": "8V.png",

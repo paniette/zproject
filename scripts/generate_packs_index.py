@@ -22,9 +22,28 @@ app_config.ensure_data_directories()
 
 from api.parsers.asset_indexer import AssetIndexer  # noqa: E402
 
+def load_previous_cells(index_path):
+    """Grilles rue/bâtiment déjà saisies dans l'index (par chemin de tuile), à conserver."""
+    if not index_path.exists():
+        return {}
+    try:
+        previous = json.loads(index_path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+    return {
+        asset['path']: asset['cells']
+        for pack in previous.get('packs', [])
+        for asset in pack.get('assets', {}).get('01.tiles', [])
+        if asset.get('cells')
+    }
+
+
 def generate_packs_index():
     """Generate a static JSON file with all packs and their assets"""
     
+    output_path = Path(__file__).parent.parent / 'frontend' / 'public' / 'packs-index.json'
+    previous_cells = load_previous_cells(output_path)
+
     print("Indexing packs...")
     packs = AssetIndexer.index_all_packs()
     
@@ -48,6 +67,11 @@ def generate_packs_index():
         except Exception as e:
             print(f"Error getting assets for {pack['id']}: {e}")
             assets = {}
+
+        for asset in assets.get('01.tiles', []):
+            cells = previous_cells.get(asset.get('path'))
+            if cells and not asset.get('cells'):
+                asset['cells'] = cells
         
         pack_data = {
             "id": pack['id'],
@@ -61,7 +85,6 @@ def generate_packs_index():
         index["packs"].append(pack_data)
     
     # Write to frontend public directory
-    output_path = Path(__file__).parent.parent / 'frontend' / 'public' / 'packs-index.json'
     output_path.parent.mkdir(parents=True, exist_ok=True)
     
     with open(output_path, 'w', encoding='utf-8') as f:

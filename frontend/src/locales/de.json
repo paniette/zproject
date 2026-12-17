@@ -28,6 +28,9 @@
     "newMissionTitle": "Neue Mission (leeres Szenario)",
     "newMissionSavePrompt": "Es gibt ungespeicherte Änderungen. Vor dem Erstellen einer neuen Mission speichern?",
     "newMissionDiscardPrompt": "Ungespeicherte Änderungen verwerfen und eine neue Mission erstellen?",
+    "generateScenario": "Szenario generieren",
+    "generateScenarioConfirm": "Zufälliges Szenario generieren? Die aktuelle Karte und Mission werden vollständig ersetzt (rückgängig machbar).",
+    "generateScenarioFailed": "Szenario konnte nicht generiert werden: In den Fantasy-Paketen wurde keine passende Kachelkombination gefunden.",
     "loadMap": "Karte öffnen",
     "saveMap": "Speichern (Ctrl+S)",
     "exportPng": "Karte als PNG exportieren",
@@ -305,5 +308,17 @@
     "en": "EN",
     "de": "DE",
     "es": "ES"
+  },
+  "tileCells": {
+    "title": "Felder der Kachel {name}",
+    "hint": "Jedes Feld anklicken: Straße (S) oder Gebäude (B). Das Bild ist in Originalausrichtung; der Generator dreht es.",
+    "street": "Straße",
+    "building": "Gebäude",
+    "empty": "Nicht gesetzt",
+    "save": "Speichern",
+    "clear": "Raster entfernen",
+    "cancel": "Abbrechen",
+    "edit": "Straßen und Gebäude festlegen",
+    "saveFailed": "Speichern nicht möglich. Läuft die API?"
   }
 }

@@ -269,6 +269,7 @@ onMounted(() => {
   window.addEventListener('resize', resizeCanvas)
   window.addEventListener(CANVAS_EXPORT_REQUEST, handleExportRequest)
   window.addEventListener('asset-selected', onAssetSelected)
+  window.addEventListener('center-map', centerMapOnView)
   window.addEventListener('asset-drag-start', handleAssetDragStart)
   window.addEventListener('asset-drag-end', handleAssetDragEnd)
   window.addEventListener('dragover', handleWindowDragOver)
@@ -285,6 +286,7 @@ onUnmounted(() => {
   window.removeEventListener('resize', resizeCanvas)
   window.removeEventListener(CANVAS_EXPORT_REQUEST, handleExportRequest)
   window.removeEventListener('asset-selected', onAssetSelected)
+  window.removeEventListener('center-map', centerMapOnView)
   window.removeEventListener('asset-drag-start', handleAssetDragStart)
   window.removeEventListener('asset-drag-end', handleAssetDragEnd)
   window.removeEventListener('dragover', handleWindowDragOver)
@@ -363,6 +365,20 @@ const resizeCanvas = () => {
     
     draw()
   }
+}
+
+/** Centre une carte de `width` x `height` (unités de grille) au milieu de la zone visible. */
+const centerMapOnView = (e) => {
+  const canvas = canvasRef.value
+  const { width, height } = e.detail || {}
+  if (!canvas || !width || !height) return
+  const [w, h] = getCanvasTargetSize(canvas)
+  const ts = mapStore.tileSize
+  mapStore.setGridOffset(
+    (w / 2 - panX.value) / zoom.value - (width * ts) / 2,
+    (h / 2 - panY.value) / zoom.value - (height * ts) / 2
+  )
+  draw()
 }
 
 const draw = async () => {

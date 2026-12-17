@@ -1,0 +1,497 @@
+{
+  "version": 1,
+  "theme": "fantasy",
+  "streetMatch": true,
+  "layouts": {
+    "short": { "cols": 3, "rows": 2, "tiles": 6 },
+    "long": { "cols": 4, "rows": 2, "tiles": 8 },
+    "square": { "cols": 3, "rows": 3, "tiles": 9 }
+  },
+  "names": { "survivors": ["Soledad", "Baldric", "Morgan", "Elise", "Perrin", "Hilda"] },
+  "randomDoors": { "min": 2, "max": 4 },
+  "tokens": {
+    "objectiveRed": { "match": "objective.*red" },
+    "start": { "match": "^start|staring" },
+    "exit": { "match": "^exit" },
+    "survivor": { "match": "silhouette|survivor" },
+    "spawn": { "match": "^spawn-red", "slot": "edgeStreet", "max": 3 },
+    "door": { "match": "^door-closed", "slot": "door" },
+    "dome": { "match": "magic.?dome|dome" },
+    "vault": { "match": "^vault-(purple|yellow)$" },
+    "ladder": { "match": "ladder|echelle|échelle" },
+    "signal": { "match": "^signal" },
+    "statue": { "match": "statue" },
+    "cauldron": { "match": "chaudron|cauldron" }
+  },
+  "missions": [
+    {
+      "id": "survive-nuit-longue",
+      "type": "survive",
+      "layout": "short",
+      "requires": ["start", "spawn", "objectiveRed"],
+      "difficulty": { "fr": "Moyen", "en": "Medium" },
+      "estimatedDuration": { "fr": "60 min", "en": "60 min" },
+      "playerCount": "6",
+      "rolls": { "turns": { "min": 8, "max": 12 } },
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "spawn", "count": { "min": 4, "max": 6 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": { "min": 4, "max": 6 }, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "La nuit la plus longue", "en": "The longest night" },
+      "synopsis": {
+        "fr": "Le jour ne reviendra pas avant le tour {turns}. {material} grouille, et les objectifs rouges cachent de quoi tenir.",
+        "en": "Daylight will not return before turn {turns}. {material} is swarming, and the red objectives hide what you need to hold."
+      },
+      "objectives": [
+        { "fr": "Tous les survivants encore en jeu à la fin du tour {turns}.", "en": "All survivors still in play at the end of turn {turns}." },
+        { "fr": "Parmi {redLabel}, un seul verso est bleu et un seul est vert. Le bleu est une relique : le survivant qui la porte gagne +1 dé en mêlée.", "en": "Among {redLabel}, only one back is blue and one is green. Blue is a relic: its bearer gains +1 die in melee." }
+      ],
+      "specialRules": [
+        { "fr": "À la fin de chaque tour, faites apparaître des zombies sur chaque {spawnLabel}.", "en": "At the end of each turn, spawn zombies on each {spawnLabel}." },
+        { "fr": "Le vert ne sert à rien. Laissez-le sur la carte, face découverte.", "en": "Green does nothing. Leave it on the map, face up." }
+      ]
+    },
+    {
+      "id": "survive-pont-cendres",
+      "type": "survive",
+      "layout": "long",
+      "requires": ["start", "spawn", "objectiveRed"],
+      "difficulty": { "fr": "Difficile", "en": "Hard" },
+      "estimatedDuration": { "fr": "90 min", "en": "90 min" },
+      "playerCount": "6",
+      "rolls": { "turns": { "min": 10, "max": 12 } },
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "spawn", "count": { "min": 5, "max": 7 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": { "min": 5, "max": 7 }, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "Le pont de cendres", "en": "The ashen bridge" },
+      "synopsis": {
+        "fr": "Le pont brûle lentement. Tenez jusqu'au tour {turns}, le temps que les renforts traversent {material}.",
+        "en": "The bridge burns slowly. Hold until turn {turns}, long enough for reinforcements to cross {material}."
+      },
+      "objectives": [
+        { "fr": "Avoir au moins un survivant en jeu à la fin du tour {turns}.", "en": "Have at least one survivor in play at the end of turn {turns}." },
+        { "fr": "Le vert est un cor. Une action le sonne et annule la prochaine apparition sur une seule zone.", "en": "Green is a horn. One action sounds it and cancels the next spawn on a single zone." }
+      ],
+      "specialRules": [
+        { "fr": "Le bleu est une fausse piste : aucun effet.", "en": "Blue is a false lead: no effect." },
+        { "fr": "Le cor ne sert qu'une fois.", "en": "The horn works only once." }
+      ]
+    },
+    {
+      "id": "search-deux-sceaux",
+      "type": "search",
+      "layout": "short",
+      "requires": ["start", "exit", "objectiveRed", "spawn"],
+      "difficulty": { "fr": "Moyen", "en": "Medium" },
+      "estimatedDuration": { "fr": "75 min", "en": "75 min" },
+      "playerCount": "4",
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "exit", "count": 1, "otherTileThan": "start" },
+        { "role": "spawn", "count": { "min": 3, "max": 5 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": { "min": 5, "max": 6 }, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "Les deux sceaux", "en": "The two seals" },
+      "synopsis": {
+        "fr": "Deux sceaux dorment sous des objectifs rouges. Sans les deux, la sortie de {material} reste close.",
+        "en": "Two seals sleep under red objectives. Without both, the exit of {material} stays shut."
+      },
+      "objectives": [
+        { "fr": "Retourner les objectifs jusqu'à trouver le bleu et le vert.", "en": "Flip objectives until you find the blue and the green." },
+        { "fr": "Atteindre la sortie avec les deux sceaux, portés par un ou deux survivants.", "en": "Reach the exit with both seals, carried by one or two survivors." }
+      ],
+      "specialRules": [
+        { "fr": "Un sceau occupe les deux mains. On peut se le passer dans la même zone pour une action.", "en": "A seal uses both hands. Passing it in the same zone costs one action." },
+        { "fr": "Les autres objectifs sont rouges des deux côtés.", "en": "The other objectives are red on both sides." }
+      ]
+    },
+    {
+      "id": "search-carte-dechiree",
+      "type": "search",
+      "layout": "square",
+      "requires": ["start", "exit", "objectiveRed"],
+      "difficulty": { "fr": "Moyen", "en": "Medium" },
+      "estimatedDuration": { "fr": "90 min", "en": "90 min" },
+      "playerCount": "6",
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "exit", "count": 1, "otherTileThan": "start" },
+        { "role": "spawn", "count": { "min": 4, "max": 6 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": 6, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "La carte déchirée", "en": "The torn map" },
+      "synopsis": {
+        "fr": "La carte des égouts est en deux morceaux. Le bleu et le vert, parmi les rouges, sont ces morceaux.",
+        "en": "The sewer map is in two pieces. Blue and green, among the reds, are those pieces."
+      },
+      "objectives": [
+        { "fr": "Réunir le bleu et le vert dans la même zone.", "en": "Bring blue and green into the same zone." },
+        { "fr": "De là, atteindre la sortie. Avant la réunion, la sortie est ignorée.", "en": "From there, reach the exit. Before the pieces are joined, ignore the exit." }
+      ],
+      "specialRules": [
+        { "fr": "Réunir les deux morceaux coûte une action.", "en": "Joining the two pieces costs one action." }
+      ]
+    },
+    {
+      "id": "rescue-cagibi",
+      "type": "rescue",
+      "layout": "long",
+      "requires": ["start", "exit", "survivor", "door", "objectiveRed"],
+      "difficulty": { "fr": "Difficile", "en": "Hard" },
+      "estimatedDuration": { "fr": "90 min", "en": "90 min" },
+      "playerCount": "6",
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "exit", "count": 1, "otherTileThan": "start" },
+        { "role": "survivor", "count": 1, "bindName": "survivorName", "otherTileThan": "start" },
+        { "role": "door", "count": 1, "sameTileAs": "survivor" },
+        { "role": "spawn", "count": { "min": 4, "max": 6 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": { "min": 5, "max": 7 }, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "Le cagibi", "en": "The closet" },
+      "synopsis": {
+        "fr": "{survivorName} est enfermé. La clé est l'un des objectifs. Ensuite il faudra le ramener vivant à travers {material}.",
+        "en": "{survivorName} is locked in. The key is one of the objectives. Then they must be brought back alive across {material}."
+      },
+      "objectives": [
+        { "fr": "Le bleu est la clé de la porte de {survivorName}. Le vert n'ouvre rien.", "en": "Blue is the key to {survivorName}'s door. Green opens nothing." },
+        { "fr": "Ouvrir cette porte (une action, sans dé), puis amener {survivorName} à la sortie.", "en": "Open that door (one action, no roll), then take {survivorName} to the exit." }
+      ],
+      "specialRules": [
+        { "fr": "{survivorName} commence à 0 XP, sans arme. Il se déplace comme un survivant et n'attaque pas.", "en": "{survivorName} starts at 0 XP, unarmed. They move like a survivor and cannot attack." },
+        { "when": "door", "fr": "Ouvrir la porte déclenche une apparition sur la zone, comme un spawn de fin de tour.", "en": "Opening the door spawns zombies in the zone, as an end-of-turn spawn." }
+      ]
+    },
+    {
+      "id": "rescue-tour-garde",
+      "type": "rescue",
+      "layout": "square",
+      "requires": ["start", "survivor", "ladder", "objectiveRed"],
+      "difficulty": { "fr": "Difficile", "en": "Hard" },
+      "estimatedDuration": { "fr": "90 min", "en": "90 min" },
+      "playerCount": "5",
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "survivor", "count": 1, "bindName": "survivorName", "otherTileThan": "start" },
+        { "role": "ladder", "count": 1, "sameTileAs": "survivor" },
+        { "role": "exit", "count": 1, "otherTileThan": "survivor" },
+        { "role": "spawn", "count": { "min": 4, "max": 6 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": 5, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "La tour de garde", "en": "The watchtower" },
+      "synopsis": {
+        "fr": "{survivorName} est coincé en haut d'une tour. L'échelle est là, mais les barreaux manquent : ils sont cachés sous un objectif.",
+        "en": "{survivorName} is stuck atop a tower. The ladder is there, but the rungs are missing: they are hidden under an objective."
+      },
+      "objectives": [
+        { "fr": "Le vert est le jeu de barreaux. Le bleu ne sert pas.", "en": "Green is the set of rungs. Blue is useless." },
+        { "fr": "Avec le vert, une action sur l'échelle fait descendre {survivorName}. Ramenez-le à la sortie.", "en": "With green, one action on the ladder brings {survivorName} down. Take them to the exit." }
+      ],
+      "specialRules": [
+        { "when": "ladder", "fr": "Sans le vert, l'échelle ne se gravit pas.", "en": "Without green, the ladder cannot be climbed." }
+      ]
+    },
+    {
+      "id": "keys-deux-cles",
+      "type": "keys",
+      "layout": "long",
+      "requires": ["start", "door", "objectiveRed", "survivor"],
+      "difficulty": { "fr": "Difficile", "en": "Hard" },
+      "estimatedDuration": { "fr": "120 min", "en": "120 min" },
+      "playerCount": "6",
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "survivor", "count": 1, "bindName": "survivorName", "otherTileThan": "start" },
+        { "role": "door", "count": 2, "sameTileAs": "survivor" },
+        { "role": "spawn", "count": { "min": 4, "max": 6 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": { "min": 6, "max": 8 }, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "Deux clés, un tour", "en": "Two keys, one turn" },
+      "synopsis": {
+        "fr": "{survivorName} est derrière deux portes. Chaque clé est cachée parmi les objectifs rouges de {material}. Les deux portes doivent céder dans le même tour.",
+        "en": "{survivorName} is behind two doors. Each key is hidden among the red objectives of {material}. Both doors must give way on the same turn."
+      },
+      "objectives": [
+        { "fr": "Le bleu et le vert sont les deux clés. Les autres objectifs sont rouges des deux côtés.", "en": "Blue and green are the two keys. The other objectives are red on both sides." },
+        { "fr": "Ouvrir les deux portes dans le même tour : une action chacune, sans dé, par un ou deux survivants.", "en": "Open both doors on the same turn: one action each, no roll, by one or two survivors." },
+        { "fr": "{survivorName} est libre. La partie est gagnée à l'instant où la seconde porte s'ouvre.", "en": "{survivorName} is free. The game is won the moment the second door opens." }
+      ],
+      "specialRules": [
+        { "fr": "Si une seule porte est ouverte à la fin du tour, elle se referme et la clé reste dépensée. Il faudra l'autre couleur... qui n'existe pas. Ouvrez-les ensemble.", "en": "If only one door is open at the end of the turn, it shuts and that key is spent. Open them together." },
+        { "when": "door", "fr": "Chaque porte ouverte dans les règles ne provoque pas d'apparition.", "en": "Each door opened by the rules does not spawn zombies." }
+      ]
+    },
+    {
+      "id": "keys-herse",
+      "type": "keys",
+      "layout": "short",
+      "requires": ["start", "door", "objectiveRed", "exit"],
+      "difficulty": { "fr": "Moyen", "en": "Medium" },
+      "estimatedDuration": { "fr": "75 min", "en": "75 min" },
+      "playerCount": "4",
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "exit", "count": 1, "otherTileThan": "start" },
+        { "role": "door", "count": 2 },
+        { "role": "spawn", "count": { "min": 3, "max": 4 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": 5, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "La herse", "en": "The portcullis" },
+      "synopsis": {
+        "fr": "Deux herses barrent la sortie. Le bleu et le vert sont leurs clés, perdus parmi les objectifs.",
+        "en": "Two portcullises bar the exit. Blue and green are their keys, lost among the objectives."
+      },
+      "objectives": [
+        { "fr": "Trouver le bleu et le vert.", "en": "Find the blue and the green." },
+        { "fr": "Ouvrir les deux herses dans le même tour, puis atteindre la sortie avec tous les survivants encore en jeu.", "en": "Open both portcullises on the same turn, then reach the exit with every survivor still in play." }
+      ],
+      "specialRules": [
+        { "fr": "Une herse seule retombe à la fin du tour.", "en": "A single portcullis falls back at the end of the turn." }
+      ]
+    },
+    {
+      "id": "ritual-dome",
+      "type": "ritual",
+      "layout": "long",
+      "requires": ["start", "dome", "spawn", "objectiveRed"],
+      "difficulty": { "fr": "Difficile", "en": "Hard" },
+      "estimatedDuration": { "fr": "120 min", "en": "120 min" },
+      "playerCount": "6",
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "dome", "count": 1, "otherTileThan": "start" },
+        { "role": "spawn", "count": { "min": 4, "max": 6 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": { "min": 4, "max": 6 }, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "Le dôme", "en": "The dome" },
+      "synopsis": {
+        "fr": "Un sort dort dans le dôme. Il peut rayer de {material} toutes les zones d'apparition, mais il réveille d'abord les morts une dernière fois.",
+        "en": "A spell sleeps in the dome. It can wipe every spawn zone from {material}, but first it wakes the dead one last time."
+      },
+      "objectives": [
+        { "fr": "Le bleu est le mot du sort. Sans lui, le dôme ne s'active pas. Le vert n'est qu'un leurre.", "en": "Blue is the spell's word. Without it, the dome does nothing. Green is only a decoy." },
+        { "fr": "Avec le bleu, amener les 6 survivants sur la zone du dôme. L'un d'eux dépense une action pour lancer le sort.", "en": "With blue, bring all 6 survivors onto the dome's zone. One of them spends an action to cast the spell." }
+      ],
+      "specialRules": [
+        { "when": "dome", "fr": "Au lancement : une apparition immédiate sur chaque {spawnLabel}, puis retirez tous les jetons d'apparition.", "en": "On casting: an immediate spawn on each {spawnLabel}, then remove every spawn token." },
+        { "fr": "La partie est gagnée quand il ne reste plus aucun zombie sur la carte.", "en": "The game is won when no zombie remains on the board." }
+      ]
+    },
+    {
+      "id": "ritual-six-voix",
+      "type": "ritual",
+      "layout": "square",
+      "requires": ["start", "dome", "statue"],
+      "difficulty": { "fr": "Difficile", "en": "Hard" },
+      "estimatedDuration": { "fr": "120 min", "en": "120 min" },
+      "playerCount": "6",
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "dome", "count": 1, "otherTileThan": "start" },
+        { "role": "statue", "count": { "min": 2, "max": 3 } },
+        { "role": "spawn", "count": { "min": 4, "max": 6 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": 5, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "Les six voix", "en": "The six voices" },
+      "synopsis": {
+        "fr": "Les statues écoutent. Six voix doivent parler ensemble sur le dôme, sinon le sort se retourne.",
+        "en": "The statues are listening. Six voices must speak together on the dome, or the spell turns back."
+      },
+      "objectives": [
+        { "fr": "Trouver le vert : c'est l'encens. Le bleu ne sert pas.", "en": "Find the green: it is the incense. Blue does nothing." },
+        { "fr": "Poser l'encens (une action) puis réunir les 6 survivants sur le dôme et y dépenser une action.", "en": "Set the incense (one action), then gather all 6 survivors on the dome and spend one action there." }
+      ],
+      "specialRules": [
+        { "when": "statue", "fr": "On utilise les statues. Pas de nécromancien balèze ni de prétorien.", "en": "Use the statues. No bulky necromancer and no praetorian." },
+        { "fr": "Si le sort est lancé sans les 6 survivants, ajoutez une apparition supplémentaire et le dôme reste inerte.", "en": "If the spell is cast without all 6 survivors, add an extra spawn and the dome stays inert." }
+      ]
+    },
+    {
+      "id": "vault-armurerie",
+      "type": "vault",
+      "layout": "short",
+      "requires": ["start", "vault", "objectiveRed", "door"],
+      "difficulty": { "fr": "Moyen", "en": "Medium" },
+      "estimatedDuration": { "fr": "75 min", "en": "75 min" },
+      "playerCount": "4",
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "vault", "count": 1, "otherTileThan": "start" },
+        { "role": "door", "count": 1, "sameTileAs": "vault" },
+        { "role": "spawn", "count": { "min": 3, "max": 5 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": { "min": 4, "max": 6 }, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "L'armurerie oubliée", "en": "The forgotten armory" },
+      "synopsis": {
+        "fr": "Une crypte d'armes est close. La clé verte est cachée parmi les objectifs rouges de {material}.",
+        "en": "A weapon vault is shut. The green key is hidden among the red objectives of {material}."
+      },
+      "objectives": [
+        { "fr": "Trouver le vert et ouvrir la porte de la crypte (une action, sans dé).", "en": "Find the green and open the vault door (one action, no roll)." },
+        { "fr": "Le bleu, une fois la crypte ouverte, est une arme de crypte à piocher. Les autres objectifs ne donnent rien.", "en": "Once the vault is open, blue is a vault weapon to draw. Other objectives give nothing." },
+        { "fr": "Gagner en éliminant tous les zombies après l'ouverture.", "en": "Win by eliminating every zombie after the vault is open." }
+      ],
+      "specialRules": [
+        { "when": "door", "fr": "Ouvrir la crypte : une apparition dans la zone, puis plus rien de ce côté.", "en": "Opening the vault: one spawn in the zone, then nothing more from it." }
+      ]
+    },
+    {
+      "id": "vault-chaudron",
+      "type": "vault",
+      "layout": "long",
+      "requires": ["start", "cauldron", "objectiveRed"],
+      "difficulty": { "fr": "Difficile", "en": "Hard" },
+      "estimatedDuration": { "fr": "90 min", "en": "90 min" },
+      "playerCount": "6",
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "cauldron", "count": 1, "otherTileThan": "start" },
+        { "role": "spawn", "count": { "min": 4, "max": 6 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": 6, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "Le chaudron noir", "en": "The black cauldron" },
+      "synopsis": {
+        "fr": "Le chaudron bout sans feu. Le vert est le poison qui l'éteint. Le bleu est l'arme qu'on y trempe ensuite.",
+        "en": "The cauldron boils with no fire. Green is the poison that puts it out. Blue is the weapon quenched in it afterwards."
+      },
+      "objectives": [
+        { "fr": "Trouver le vert et le verser dans le chaudron (une action).", "en": "Find the green and pour it into the cauldron (one action)." },
+        { "fr": "Ensuite seulement, le bleu devient une arme de crypte.", "en": "Only then does blue become a vault weapon." },
+        { "fr": "La partie est gagnée quand le chaudron est éteint et qu'il ne reste plus de zombie.", "en": "The game is won when the cauldron is out and no zombie remains." }
+      ],
+      "specialRules": [
+        { "when": "cauldron", "fr": "Tant que le chaudron bout, à la fin du tour, ajoutez un marcheur supplémentaire sur sa zone.", "en": "While the cauldron boils, at the end of the turn add an extra walker on its zone." }
+      ]
+    },
+    {
+      "id": "escort-forgeron",
+      "type": "escort",
+      "layout": "long",
+      "requires": ["start", "exit", "survivor", "objectiveRed"],
+      "difficulty": { "fr": "Moyen", "en": "Medium" },
+      "estimatedDuration": { "fr": "90 min", "en": "90 min" },
+      "playerCount": "6",
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "survivor", "count": 1, "bindName": "survivorName", "sameTileAs": "start" },
+        { "role": "exit", "count": 1, "otherTileThan": "start" },
+        { "role": "spawn", "count": { "min": 4, "max": 6 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": 5, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "L'apprenti du forgeron", "en": "The smith's apprentice" },
+      "synopsis": {
+        "fr": "{survivorName} part avec vous. Il connaît la sortie, mais il ne se bat pas. Les objectifs cachent de quoi le protéger.",
+        "en": "{survivorName} sets out with you. They know the exit, but they will not fight. The objectives hide something to protect them."
+      },
+      "objectives": [
+        { "fr": "Amener {survivorName} vivant à la sortie.", "en": "Bring {survivorName} to the exit alive." },
+        { "fr": "Le bleu est un bouclier : tant qu'un survivant dans la même zone le porte, {survivorName} ignore la première blessure de chaque tour.", "en": "Blue is a shield: while a survivor in the same zone carries it, {survivorName} ignores the first wound each turn." }
+      ],
+      "specialRules": [
+        { "fr": "{survivorName} se déplace en même temps qu'un survivant de sa zone, pour 0 action, et n'attaque pas.", "en": "{survivorName} moves with a survivor in their zone, for 0 actions, and cannot attack." },
+        { "fr": "Le vert n'a pas d'effet.", "en": "Green has no effect." },
+        { "fr": "S'il meurt, la partie est perdue.", "en": "If they die, the game is lost." }
+      ]
+    },
+    {
+      "id": "escort-moine",
+      "type": "escort",
+      "layout": "short",
+      "requires": ["start", "exit", "survivor"],
+      "difficulty": { "fr": "Moyen", "en": "Medium" },
+      "estimatedDuration": { "fr": "60 min", "en": "60 min" },
+      "playerCount": "4",
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "survivor", "count": 1, "bindName": "survivorName", "otherTileThan": "start" },
+        { "role": "door", "count": 1, "sameTileAs": "survivor" },
+        { "role": "exit", "count": 1 },
+        { "role": "spawn", "count": { "min": 3, "max": 4 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": 4, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "Le moine silencieux", "en": "The silent monk" },
+      "synopsis": {
+        "fr": "{survivorName} a fait vœu de silence. Il suivra, mais seulement si on a d'abord trouvé de quoi le rassurer.",
+        "en": "{survivorName} has taken a vow of silence. They will follow, but only after you find something to reassure them."
+      },
+      "objectives": [
+        { "fr": "Le vert est une icône. L'apporter à {survivorName} (même zone, une action) le fait se lever.", "en": "Green is an icon. Bringing it to {survivorName} (same zone, one action) makes them stand." },
+        { "fr": "Ensuite, escortez-le jusqu'à la sortie. Le bleu ne sert pas.", "en": "Then escort them to the exit. Blue does nothing." }
+      ],
+      "specialRules": [
+        { "fr": "Avant l'icône, {survivorName} ne quitte pas sa zone.", "en": "Before the icon, {survivorName} does not leave their zone." },
+        { "when": "door", "fr": "La porte de sa cellule s'ouvre sans clé, pour une action, une fois l'icône là.", "en": "Their cell door opens without a key, for one action, once the icon is there." }
+      ]
+    },
+    {
+      "id": "purge-la-purge",
+      "type": "purge",
+      "layout": "long",
+      "requires": ["start", "survivor", "door", "dome", "spawn", "objectiveRed"],
+      "difficulty": { "fr": "Difficile", "en": "Hard" },
+      "estimatedDuration": { "fr": "180 min", "en": "180 min" },
+      "playerCount": "6",
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "survivor", "count": 1, "bindName": "survivorName", "otherTileThan": "start" },
+        { "role": "door", "count": 2, "sameTileAs": "survivor" },
+        { "role": "dome", "count": 1, "otherTileThan": "survivor" },
+        { "role": "spawn", "count": 4, "onePerTile": true },
+        { "role": "objectiveRed", "count": 6, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } },
+        { "role": "statue", "count": { "min": 0, "max": 3 } },
+        { "role": "cauldron", "count": { "min": 0, "max": 1 } }
+      ],
+      "title": { "fr": "La purge", "en": "The purge" },
+      "synopsis": {
+        "fr": "{survivorName} s'est fait enfermer. On a une chance de rayer les zones d'apparition de {material} d'un sort, mais il faudra ensuite tuer tout ce qui reste.",
+        "en": "{survivorName} has been locked away. You may wipe the spawn zones of {material} with one spell, but then everything left must die."
+      },
+      "objectives": [
+        { "fr": "Le bleu et le vert sont des clés de portes. Les autres objectifs sont rouges des deux côtés.", "en": "Blue and green are door keys. The other objectives are red on both sides." },
+        { "fr": "Ouvrez les deux portes dans le même tour (une action chacune, sans dé) pour libérer {survivorName}.", "en": "Open both doors on the same turn (one action each, no roll) to free {survivorName}." },
+        { "fr": "Amenez les 6 survivants sur le dôme. L'un d'eux lance le sort pour une action.", "en": "Bring all 6 survivors onto the dome. One of them casts the spell for one action." },
+        { "fr": "Au lancement, une apparition sur chaque zone de spawn, puis retirez ces jetons. Gagnez quand il ne reste plus de zombie.", "en": "On casting, spawn on every spawn zone, then remove those tokens. Win when no zombie remains." }
+      ],
+      "specialRules": [
+        { "fr": "{survivorName} commence à 15 XP à sa libération, sans arme. Il n'attaque pas.", "en": "{survivorName} starts at 15 XP when freed, unarmed. They cannot attack." },
+        { "when": "door", "fr": "Une porte ouverte en dehors de la paire du même tour se referme en fin de tour.", "en": "A door opened outside the same-turn pair shuts at the end of the turn." },
+        { "when": "statue", "fr": "S'il y a des statues, on les utilise. Pas de prétorien.", "en": "If statues are present, use them. No praetorian." },
+        { "when": "cauldron", "fr": "S'il y a un chaudron, il n'a pas d'effet dans cette quête : ignorez-le.", "en": "If a cauldron is present, it has no effect in this quest: ignore it." },
+        { "fr": "Les autres apparitions se jouent selon les boîtes posées ({material}).", "en": "Other spawns are resolved according to the boxes in play ({material})." }
+      ]
+    },
+    {
+      "id": "purge-dernier-carillon",
+      "type": "purge",
+      "layout": "square",
+      "requires": ["start", "signal", "spawn", "objectiveRed", "exit"],
+      "difficulty": { "fr": "Difficile", "en": "Hard" },
+      "estimatedDuration": { "fr": "150 min", "en": "150 min" },
+      "playerCount": "6",
+      "place": [
+        { "role": "start", "count": 1 },
+        { "role": "signal", "count": 1, "otherTileThan": "start" },
+        { "role": "exit", "count": 1 },
+        { "role": "spawn", "count": { "min": 5, "max": 7 }, "onePerTile": true },
+        { "role": "objectiveRed", "count": { "min": 5, "max": 7 }, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
+      ],
+      "title": { "fr": "Le dernier carillon", "en": "The last bell" },
+      "synopsis": {
+        "fr": "La cloche peut briser les zones d'apparition, mais seulement après qu'on a trouvé de quoi la sonner. Ensuite, {material} doit être vidé de ses morts.",
+        "en": "The bell can break the spawn zones, but only after you find what rings it. Then {material} must be emptied of its dead."
+      },
+      "objectives": [
+        { "fr": "Le bleu est le battant de la cloche. Le vert ne sert pas.", "en": "Blue is the bell's clapper. Green does nothing." },
+        { "fr": "Avec le bleu, une action sur le signal sonne la cloche.", "en": "With blue, one action on the signal rings the bell." },
+        { "fr": "La cloche : apparition immédiate sur chaque {spawnLabel}, puis retirez-les. Gagnez quand la carte est vide de zombies, avec au moins un survivant sur la sortie.", "en": "The bell: immediate spawn on each {spawnLabel}, then remove them. Win when the board has no zombies and at least one survivor stands on the exit." }
+      ],
+      "specialRules": [
+        { "when": "signal", "fr": "Sans le battant, le signal ne se sonne pas.", "en": "Without the clapper, the signal cannot be rung." },
+        { "fr": "Après la cloche, les fins de tour ne font plus apparaître de zombies.", "en": "After the bell, end-of-turn steps no longer spawn zombies." }
+      ]
+    }
+  ]
+}

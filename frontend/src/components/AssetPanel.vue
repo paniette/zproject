@@ -54,6 +54,18 @@
               >
                 <img :src="getAssetThumbnail(asset)" :alt="asset.name" class="asset-thumbnail" draggable="false" />
                 <span class="asset-name">{{ asset.name }}</span>
+                <button
+                  v-if="canEditCells(category)"
+                  type="button"
+                  class="asset-cells-btn"
+                  :class="{ 'has-cells': asset.cells }"
+                  :title="$t('tileCells.edit')"
+                  :aria-label="$t('tileCells.edit')"
+                  draggable="false"
+                  @click.stop="openCellsEditor(pack.id, asset)"
+                >
+                  ▦
+                </button>
               </div>
               <button
                 v-if="!config.staticMode"
@@ -78,6 +90,13 @@
       @close="inlineUploaderOpen = false"
       @uploaded="onInlineUploaded"
     />
+    <TileCellsModal
+      :show="cellsEditor.open"
+      :pack-id="cellsEditor.packId"
+      :asset="cellsEditor.asset"
+      @close="cellsEditor.open = false"
+      @saved="onCellsSaved"
+    />
     <div
       v-if="dragCueVisible && dragCueAsset"
       class="drag-start-cue"
@@ -100,6 +119,7 @@ import { useToolStore } from '@/stores/toolStore'
 import { config } from '@/config'
 import api from '@/services/api'
 import PackUploader from './PackUploader.vue'
+import TileCellsModal from './TileCellsModal.vue'
 import { collectUsedTilePairKeys, isTilePairLocked as tilePairLocked } from '@/utils/tilePairs'
 import { GAME_TYPES, loadPackGameTypeMap, getPackGameTypeFromPack } from '@/config/gameTypes'
 import { useThemeStore } from '@/stores/themeStore'
@@ -189,6 +209,19 @@ const refetchPackAssets = async (packId) => {
   } catch (error) {
     console.error('Error refreshing pack assets:', error)
   }
+}
+
+const cellsEditor = ref({ open: false, packId: '', asset: null })
+
+const canEditCells = (category) => !config.staticMode && category === '01.tiles'
+
+const openCellsEditor = (packId, asset) => {
+  cellsEditor.value = { open: true, packId, asset }
+}
+
+const onCellsSaved = async () => {
+  cellsEditor.value.open = false
+  await refetchPackAssets(cellsEditor.value.packId)
 }
 
 const onPackAssetsUpdated = (e) => {
@@ -580,7 +613,32 @@ const isSelected = (asset) => {
   padding: 8px;
 }
 
+.asset-cells-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--brown-light);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.asset-cells-btn.has-cells {
+  background: var(--primary-color);
+}
+
+.asset-cells-btn:hover {
+  border-color: var(--primary-color);
+}
+
 .asset-item {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;

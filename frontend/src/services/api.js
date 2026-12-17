@@ -83,6 +83,11 @@ export default {
     return api.get(`/packs/${packId}/assets/`)
   },
 
+  // Grille rue/bâtiment d'une tuile (API uniquement, écrit packs-index.json)
+  setTileCells(packId, path, cells) {
+    return api.put(`/packs/${packId}/tiles/cells/`, { path, cells })
+  },
+
   // Assets
   getAsset(assetPath) {
     const baseUrl = import.meta.env.BASE_URL || ''

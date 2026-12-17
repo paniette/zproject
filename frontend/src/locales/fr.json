@@ -28,6 +28,9 @@
     "newMissionTitle": "Nouvelle mission (scénario vierge)",
     "newMissionSavePrompt": "Des modifications ne sont pas enregistrées. Voulez-vous sauvegarder avant de créer une nouvelle mission ?",
     "newMissionDiscardPrompt": "Abandonner les modifications non enregistrées et créer une nouvelle mission ?",
+    "generateScenario": "Générer un scénario",
+    "generateScenarioConfirm": "Générer un scénario aléatoire ? La carte et la mission actuelles seront entièrement remplacées (annulable avec Annuler).",
+    "generateScenarioFailed": "Impossible de générer un scénario : aucune combinaison de tuiles compatible n'a été trouvée dans les packs fantasy.",
     "loadMap": "Ouvrir une carte",
     "saveMap": "Sauvegarder (Ctrl+S)",
     "exportPng": "Export de la carte en PNG",
@@ -305,5 +308,17 @@
     "en": "EN",
     "de": "DE",
     "es": "ES"
+  },
+  "tileCells": {
+    "title": "Cases de la tuile {name}",
+    "hint": "Cliquez sur chaque case : rue (S) ou bâtiment (B). L'image est dans son orientation d'origine ; le générateur la fera tourner.",
+    "street": "Rue",
+    "building": "Bâtiment",
+    "empty": "Non renseignée",
+    "save": "Enregistrer",
+    "clear": "Retirer la grille",
+    "cancel": "Annuler",
+    "edit": "Configurer rues et bâtiments",
+    "saveFailed": "Enregistrement impossible. L'API est-elle démarrée ?"
   }
 }

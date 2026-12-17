@@ -26,6 +26,11 @@
       v-else-if="name === 'importJson'"
       d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"
     />
+    <!-- Générer un scénario : dé (Material “casino”) -->
+    <path
+      v-else-if="name === 'generateScenario'"
+      d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7.5 18c-.83 0-1.5-.67-1.5-1.5S6.67 15 7.5 15s1.5.67 1.5 1.5S8.33 18 7.5 18zm0-9C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-9c-.83 0-1.5-.67-1.5-1.5S15.67 6 16.5 6s1.5.67 1.5 1.5S17.33 9 16.5 9z"
+    />
     <path v-else-if="name === 'save'" d="M17 3H5c-1.11 0-2 .9-2 2v14a2 2 0 002 2h14a2 2 0 002-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z" />
     <!-- Export image carte : paysage (Material “image”) -->
     <path
@@ -59,7 +64,7 @@ defineProps({
   name: {
     type: String,
     required: true,
-    validator: (v) => ['undo', 'redo', 'newMission', 'load', 'importJson', 'save', 'exportImage', 'exportPdf', 'heart', 'editorMap', 'editorMission'].includes(v)
+    validator: (v) => ['undo', 'redo', 'newMission', 'load', 'importJson', 'generateScenario', 'save', 'exportImage', 'exportPdf', 'heart', 'editorMap', 'editorMission'].includes(v)
   }
 })
 </script>

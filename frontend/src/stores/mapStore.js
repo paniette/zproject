@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { defaultMission, mergeMissionFromPayload, deriveMaterialRequiredFromLayers } from '@/utils/mission'
+import { defaultMission, mergeMissionFromPayload, deriveMaterialRequiredFromLayers, deriveTilesFromLayers } from '@/utils/mission'
 import { usePacksStore } from '@/stores/packsStore'
 const MAX_HISTORY = 50
 
@@ -277,6 +277,24 @@ export const useMapStore = defineStore('map', {
       this._recordBeforeMutation()
       this.isUnsaved = true
       this.mission = mergeMissionFromPayload({ ...this.mission, ...partial })
+    },
+
+    applyGenerated (tiles, objects, missionPartial) {
+      this._recordBeforeMutation()
+      this.isUnsaved = true
+      this.layers = { tiles, objects }
+      this.selectedObject = null
+      this.mission = mergeMissionFromPayload({
+        ...this.mission,
+        ...missionPartial,
+        tilesUsed: deriveTilesFromLayers(this.layers),
+        mapImageDataUrl: null
+      })
+      this._syncMaterialRequiredFromTiles()
+
+      import('./themeStore').then(({ useThemeStore }) => {
+        useThemeStore().setTheme(this.mission.pageTheme, { syncMission: false })
+      })
     },
 
     clearMap () {

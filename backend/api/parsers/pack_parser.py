@@ -126,6 +126,7 @@ class PackParser:
         assets = []
         max_dict = self._parse_max_string(cfg_data.get('max', ''))
         pairs_dict = self._parse_pairs_string(cfg_data.get('pairs', ''))
+        cells_dict = self._parse_cells_string(cfg_data.get('cells', ''))
         
         # Scan for image files and directories
         for item in category_dir.iterdir():
@@ -145,7 +146,8 @@ class PackParser:
                     'thumbnail': thumbnail,
                     'rotations': rotations,
                     'max': max_dict.get(asset_name, None),
-                    'pair': pairs_dict.get(asset_name, None)
+                    'pair': pairs_dict.get(asset_name, None),
+                    'cells': cells_dict.get(asset_name, None)
                 })
             elif item.is_dir() and not item.name.startswith('.'):
                 # Asset with rotations in subdirectory (e.g., 10V.png/ contains r_0.png, r_thumb.png, etc.)
@@ -164,7 +166,8 @@ class PackParser:
                         'thumbnail': thumbnail,
                         'rotations': rotations,
                         'max': max_dict.get(asset_name, None),
-                        'pair': pairs_dict.get(asset_name, None)
+                        'pair': pairs_dict.get(asset_name, None),
+                        'cells': cells_dict.get(asset_name, None)
                     })
         
         return assets
@@ -268,3 +271,19 @@ class PackParser:
                 pairs_dict[file2] = file1
         
         return pairs_dict
+
+    def _parse_cells_string(self, cells_str):
+        """Parse cells string like 'file.png:bsb,sss,bsb;other.png:bbb,sss,bbb' (3x3, s=street, b=building)"""
+        cells_dict = {}
+        if not cells_str:
+            return cells_dict
+
+        for entry in cells_str.split(';'):
+            if ':' not in entry:
+                continue
+            filename, grid = entry.split(':', 1)
+            rows = [row.strip().lower() for row in grid.split(',')]
+            if len(rows) == 3 and all(len(row) == 3 and set(row) <= {'s', 'b'} for row in rows):
+                cells_dict[filename.strip()] = rows
+
+        return cells_dict

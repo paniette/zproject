@@ -28,6 +28,9 @@
     "newMissionTitle": "Nueva misión (escenario en blanco)",
     "newMissionSavePrompt": "Hay cambios sin guardar. ¿Guardar antes de crear una nueva misión?",
     "newMissionDiscardPrompt": "¿Descartar los cambios sin guardar y crear una nueva misión?",
+    "generateScenario": "Generar escenario",
+    "generateScenarioConfirm": "¿Generar un escenario aleatorio? El mapa y la misión actuales se reemplazarán por completo (se puede deshacer).",
+    "generateScenarioFailed": "No se pudo generar un escenario: no se encontró ninguna combinación de losetas compatible en los packs de fantasía.",
     "loadMap": "Abrir mapa",
     "saveMap": "Guardar (Ctrl+S)",
     "exportPng": "Exportar mapa como PNG",
@@ -305,5 +308,17 @@
     "en": "EN",
     "de": "DE",
     "es": "ES"
+  },
+  "tileCells": {
+    "title": "Casillas de la loseta {name}",
+    "hint": "Haz clic en cada casilla: calle (S) o edificio (B). La imagen está en su orientación original; el generador la girará.",
+    "street": "Calle",
+    "building": "Edificio",
+    "empty": "Sin definir",
+    "save": "Guardar",
+    "clear": "Quitar cuadrícula",
+    "cancel": "Cancelar",
+    "edit": "Configurar calles y edificios",
+    "saveFailed": "No se pudo guardar. ¿Está en marcha la API?"
   }
 }

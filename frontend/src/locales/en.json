@@ -28,6 +28,9 @@
     "newMissionTitle": "New mission (blank scenario)",
     "newMissionSavePrompt": "You have unsaved changes. Save before creating a new mission?",
     "newMissionDiscardPrompt": "Discard unsaved changes and create a new mission?",
+    "generateScenario": "Generate scenario",
+    "generateScenarioConfirm": "Generate a random scenario? The current map and mission will be fully replaced (can be undone).",
+    "generateScenarioFailed": "Could not generate a scenario: no compatible tile combination was found in the fantasy packs.",
     "loadMap": "Open a map",
     "saveMap": "Save (Ctrl+S)",
     "exportPng": "Export map as PNG",
@@ -305,5 +308,17 @@
     "en": "EN",
     "de": "DE",
     "es": "ES"
+  },
+  "tileCells": {
+    "title": "Cells of tile {name}",
+    "hint": "Click each cell: street (S) or building (B). The image is shown in its original orientation; the generator will rotate it.",
+    "street": "Street",
+    "building": "Building",
+    "empty": "Not set",
+    "save": "Save",
+    "clear": "Remove grid",
+    "cancel": "Cancel",
+    "edit": "Set streets and buildings",
+    "saveFailed": "Could not save. Is the API running?"
   }
 }

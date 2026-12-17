@@ -178,6 +178,8 @@ class PackUploader:
             f.write(f"max={cfg_data['max']}\n")
             if 'pairs' in cfg_data:
                 f.write(f"pairs={cfg_data['pairs']}\n")
+            if 'cells' in cfg_data:
+                f.write(f"cells={cfg_data['cells']}\n")
         
         # Update pack root cfg if needed
         self._update_pack_cfg()

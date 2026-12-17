@@ -31,6 +31,16 @@
             <MenuGlyph name="save" />
             <span class="sr-only">{{ $t('header.saveMap') }}</span>
           </button>
+          <button
+            type="button"
+            class="header-btn header-btn-icon"
+            :title="$t('header.generateScenario')"
+            :disabled="isGenerating || mapStore.isPreviewMode"
+            @click="generateScenario"
+          >
+            <MenuGlyph name="generateScenario" />
+            <span class="sr-only">{{ $t('header.generateScenario') }}</span>
+          </button>
         </div>
         <span
           v-if="menuVis.saveStatus"
@@ -220,6 +230,8 @@ import DonateModal from './DonateModal.vue'
 import MissionSitesFlyout from './MissionSitesFlyout.vue'
 import { useMapStore } from '@/stores/mapStore'
 import { useUserStore } from '@/stores/userStore'
+import { usePacksStore } from '@/stores/packsStore'
+import { runScenarioGenerator } from '@/services/missionGenerator'
 import { config } from '@/config'
 import api from '@/services/api'
 import { requestCanvasExportWithoutGrid } from '@/services/canvasExport'
@@ -236,6 +248,8 @@ const langStore = useLangStore()
 const supportedLocales = SUPPORTED_LOCALES
 const mapStore = useMapStore()
 const userStore = useUserStore()
+const packsStore = usePacksStore()
+const isGenerating = ref(false)
 
 const showMapLoader = ref(false)
 const showPackZipUploader = ref(false)
@@ -449,6 +463,29 @@ async function startNewMission () {
     if (!confirm(t('header.newMissionDiscardPrompt'))) return
   }
   applyNewMission()
+}
+
+async function generateScenario () {
+  if (!confirm(t('header.generateScenarioConfirm'))) return
+  isGenerating.value = true
+  try {
+    const result = await runScenarioGenerator({
+      packs: packsStore.packs,
+      tileSize: mapStore.tileSize,
+      locale: langStore.locale
+    })
+    if (!result) {
+      alert(t('header.generateScenarioFailed'))
+      return
+    }
+    mapStore.applyGenerated(result.tiles, result.objects, result.mission)
+    if (router.currentRoute.value.name !== 'MapEditor') await router.push('/')
+    await nextTick()
+    window.dispatchEvent(new Event('resize'))
+    window.dispatchEvent(new CustomEvent('center-map', { detail: result.size }))
+  } finally {
+    isGenerating.value = false
+  }
 }
 
 async function handleSaveNameSubmit (name) {
