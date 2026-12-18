@@ -11,9 +11,9 @@ En développement avec l’**API FastAPI**, il faut **deux terminaux** ouverts e
 | Rôle | Répertoire | Commande | URL |
 |------|--------------|----------|-----|
 | **Frontend** (Vite + Vue) | `frontend/` | `npm install` une fois, puis `npm run dev` | [http://localhost:5173](http://localhost:5173) |
-| **Backend** (FastAPI) | `backend/` | `pip install -r ../requirements.txt` une fois, puis `python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000` | [http://127.0.0.1:8000](http://127.0.0.1:8000) |
+| **Backend** (FastAPI) | `backend/` | `pip install -r ../requirements.txt` une fois, puis `python -m uvicorn main:app --reload --host 127.0.0.1 --port 8002` | [http://127.0.0.1:8002](http://127.0.0.1:8002) |
 
-Le fichier [`frontend/vite.config.js`](frontend/vite.config.js) configure un **proxy** : depuis le port **5173**, les requêtes vers `/api` (et chemins médias utiles) sont envoyées vers **8000**. Ouvre l’éditeur dans le navigateur sur **5173** pour le mode complet.
+Le fichier [`frontend/vite.config.js`](frontend/vite.config.js) configure un **proxy** : depuis le port **5173**, les requêtes vers `/api` (et chemins médias utiles) sont envoyées vers **8002**. Ouvre l’éditeur dans le navigateur sur **5173** pour le mode complet.
 
 Sous **Windows PowerShell**, enchaîne les commandes avec `;` si besoin, par exemple : `cd frontend; npm run dev`.
 
@@ -94,10 +94,10 @@ Pour le **mode statique** (sans serveur Python), un seul `npm run dev` ou un bui
 ```bash
 cd backend
 pip install -r ../requirements.txt
-python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+python -m uvicorn main:app --reload --host 127.0.0.1 --port 8002
 ```
 
-Le serveur API écoute par défaut sur **http://127.0.0.1:8000** (même port que le proxy Vite).
+Le serveur API écoute par défaut sur **http://127.0.0.1:8002** (même port que le proxy Vite).
 
 Pour régénérer la liste des symboles Python dans la doc backend : `python scripts/generate_backend_doc.py --write` (voir [`docs/BACKEND_REFERENCE.md`](docs/BACKEND_REFERENCE.md)).
 

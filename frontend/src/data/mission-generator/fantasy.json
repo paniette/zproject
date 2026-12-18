@@ -8,14 +8,29 @@
     "square": { "cols": 3, "rows": 3, "tiles": 9 }
   },
   "names": { "survivors": ["Soledad", "Baldric", "Morgan", "Elise", "Perrin", "Hilda"] },
-  "randomDoors": { "min": 2, "max": 4 },
+  "families": {
+    "default": "bp",
+    "byPack": {
+      "G-Zombicide-WD": "wd",
+      "G-Zombicide-EE": "plain",
+      "G-Zombicide-TMNT": "plain",
+      "G-Zombicide-B2-GH": "bp",
+      "G-Zombicide-BBWB": "bp",
+      "G-Zombicide-B4-FF": "bp"
+    },
+    "rules": {
+      "wd": { "doors": false, "tokenPacks": { "objectiveRed": "G-Zombicide-WD" } },
+      "plain": { "doors": false, "tokenPacks": { "objectiveRed": "G-Zombicide-BP" } },
+      "bp": { "doors": true, "tokenPacks": { "objectiveRed": "G-Zombicide-BP" } }
+    }
+  },
   "tokens": {
-    "objectiveRed": { "match": "objective.*red" },
+    "objectiveRed": { "match": "objective.*red", "prefer": "building" },
     "start": { "match": "^start|staring" },
-    "exit": { "match": "^exit" },
+    "exit": { "match": "^exit", "slot": "edge", "prefer": "edgeStreet", "flush": "mapEdge" },
     "survivor": { "match": "silhouette|survivor" },
-    "spawn": { "match": "^spawn-red", "slot": "edgeStreet", "max": 3 },
-    "door": { "match": "^door-closed", "slot": "door" },
+    "spawn": { "match": "^spawn-red", "slot": "edgeStreet", "max": 3, "flush": "mapEdge" },
+    "door": { "match": "^door-closed-(red|blue|green)$" },
     "dome": { "match": "magic.?dome|dome" },
     "vault": { "match": "^vault-(purple|yellow)$" },
     "ladder": { "match": "ladder|echelle|échelle" },
@@ -147,7 +162,7 @@
         { "role": "start", "count": 1 },
         { "role": "exit", "count": 1, "otherTileThan": "start" },
         { "role": "survivor", "count": 1, "bindName": "survivorName", "otherTileThan": "start" },
-        { "role": "door", "count": 1, "sameTileAs": "survivor" },
+        { "role": "door", "count": 1, "sameTileAs": "survivor", "keys": ["blue"] },
         { "role": "spawn", "count": { "min": 4, "max": 6 }, "onePerTile": true },
         { "role": "objectiveRed", "count": { "min": 5, "max": 7 }, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
       ],
@@ -205,7 +220,7 @@
       "place": [
         { "role": "start", "count": 1 },
         { "role": "survivor", "count": 1, "bindName": "survivorName", "otherTileThan": "start" },
-        { "role": "door", "count": 2, "sameTileAs": "survivor" },
+        { "role": "door", "count": 2, "sameTileAs": "survivor", "keys": ["blue", "green"] },
         { "role": "spawn", "count": { "min": 4, "max": 6 }, "onePerTile": true },
         { "role": "objectiveRed", "count": { "min": 6, "max": 8 }, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
       ],
@@ -235,7 +250,7 @@
       "place": [
         { "role": "start", "count": 1 },
         { "role": "exit", "count": 1, "otherTileThan": "start" },
-        { "role": "door", "count": 2 },
+        { "role": "door", "count": 2, "keys": ["blue", "green"] },
         { "role": "spawn", "count": { "min": 3, "max": 4 }, "onePerTile": true },
         { "role": "objectiveRed", "count": 5, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
       ],
@@ -320,7 +335,7 @@
       "place": [
         { "role": "start", "count": 1 },
         { "role": "vault", "count": 1, "otherTileThan": "start" },
-        { "role": "door", "count": 1, "sameTileAs": "vault" },
+        { "role": "door", "count": 1, "sameTileAs": "vault", "keys": ["green"] },
         { "role": "spawn", "count": { "min": 3, "max": 5 }, "onePerTile": true },
         { "role": "objectiveRed", "count": { "min": 4, "max": 6 }, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } }
       ],
@@ -437,7 +452,7 @@
       "place": [
         { "role": "start", "count": 1 },
         { "role": "survivor", "count": 1, "bindName": "survivorName", "otherTileThan": "start" },
-        { "role": "door", "count": 2, "sameTileAs": "survivor" },
+        { "role": "door", "count": 2, "sameTileAs": "survivor", "keys": ["blue", "green"] },
         { "role": "dome", "count": 1, "otherTileThan": "survivor" },
         { "role": "spawn", "count": 4, "onePerTile": true },
         { "role": "objectiveRed", "count": 6, "onePerTile": true, "hidden": { "blue": 1, "green": 1 } },

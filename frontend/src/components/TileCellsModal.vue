@@ -27,6 +27,7 @@
         <p class="legend">
           <span class="legend-s">S</span> {{ $t('tileCells.street') }}
           <span class="legend-b">B</span> {{ $t('tileCells.building') }}
+          <span class="legend-w">W</span> {{ $t('tileCells.wall') }}
         </p>
         <p v-if="error" class="error">{{ error }}</p>
       </div>
@@ -76,11 +77,13 @@ watch(
   { immediate: true }
 )
 
-const cellLabel = (value) =>
-  value === 's' ? t('tileCells.street') : value === 'b' ? t('tileCells.building') : t('tileCells.empty')
+const CELL_LABELS = { s: 'street', b: 'building', w: 'wall' }
+const NEXT_CELL = { s: 'b', b: 'w', w: 's' }
+
+const cellLabel = (value) => t(`tileCells.${CELL_LABELS[value] || 'empty'}`)
 
 function toggle (index) {
-  grid.value[index] = grid.value[index] === 's' ? 'b' : 's'
+  grid.value[index] = NEXT_CELL[grid.value[index]] || 's'
 }
 
 async function persist (cells) {
@@ -209,6 +212,10 @@ const clear = () => persist(null)
   background: rgba(230, 140, 50, 0.5);
 }
 
+.cell-w {
+  background: rgba(150, 150, 150, 0.55);
+}
+
 .legend {
   margin: 0;
   font-size: 0.85rem;
@@ -218,7 +225,8 @@ const clear = () => persist(null)
 }
 
 .legend-s,
-.legend-b {
+.legend-b,
+.legend-w {
   display: inline-block;
   width: 1.4em;
   text-align: center;
@@ -232,6 +240,11 @@ const clear = () => persist(null)
 
 .legend-b {
   background: rgba(230, 140, 50, 0.7);
+  margin-left: 10px;
+}
+
+.legend-w {
+  background: rgba(150, 150, 150, 0.8);
   margin-left: 10px;
 }
 

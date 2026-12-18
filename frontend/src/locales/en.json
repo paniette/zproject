@@ -311,14 +311,15 @@
   },
   "tileCells": {
     "title": "Cells of tile {name}",
-    "hint": "Click each cell: street (S) or building (B). The image is shown in its original orientation; the generator will rotate it.",
+    "hint": "Click each cell: street (S), building (B) or rampart (W). The image is shown in its original orientation; the generator will rotate it.",
     "street": "Street",
     "building": "Building",
+    "wall": "Rampart",
     "empty": "Not set",
     "save": "Save",
     "clear": "Remove grid",
     "cancel": "Cancel",
-    "edit": "Set streets and buildings",
+    "edit": "Set streets, buildings and ramparts",
     "saveFailed": "Could not save. Is the API running?"
   }
 }

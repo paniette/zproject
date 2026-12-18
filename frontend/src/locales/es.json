@@ -311,14 +311,15 @@
   },
   "tileCells": {
     "title": "Casillas de la loseta {name}",
-    "hint": "Haz clic en cada casilla: calle (S) o edificio (B). La imagen está en su orientación original; el generador la girará.",
+    "hint": "Haz clic en cada casilla: calle (S), edificio (B) o muralla (W). La imagen está en su orientación original; el generador la girará.",
     "street": "Calle",
     "building": "Edificio",
+    "wall": "Muralla",
     "empty": "Sin definir",
     "save": "Guardar",
     "clear": "Quitar cuadrícula",
     "cancel": "Cancelar",
-    "edit": "Configurar calles y edificios",
+    "edit": "Configurar calles, edificios y murallas",
     "saveFailed": "No se pudo guardar. ¿Está en marcha la API?"
   }
 }

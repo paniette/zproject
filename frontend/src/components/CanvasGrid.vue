@@ -367,17 +367,24 @@ const resizeCanvas = () => {
   }
 }
 
-/** Centre une carte de `width` x `height` (unités de grille) au milieu de la zone visible. */
+/** Centre la carte dans la vue en décalant les tuiles. La grille reste à l'origine, en haut à gauche. */
 const centerMapOnView = (e) => {
   const canvas = canvasRef.value
   const { width, height } = e.detail || {}
   if (!canvas || !width || !height) return
   const [w, h] = getCanvasTargetSize(canvas)
   const ts = mapStore.tileSize
-  mapStore.setGridOffset(
-    (w / 2 - panX.value) / zoom.value - (width * ts) / 2,
-    (h / 2 - panY.value) / zoom.value - (height * ts) / 2
-  )
+  mapStore.setGridOffset(0, 0)
+  const dx = Math.round(((w / 2 - panX.value) / zoom.value - (width * ts) / 2) / ts)
+  const dy = Math.round(((h / 2 - panY.value) / zoom.value - (height * ts) / 2) / ts)
+  for (const tile of mapStore.layers.tiles) {
+    tile.x += dx
+    tile.y += dy
+  }
+  for (const obj of mapStore.layers.objects) {
+    obj.x += dx
+    obj.y += dy
+  }
   draw()
 }
 

@@ -1,7 +1,7 @@
 """
-Application FastAPI — même contrat que l'ancien Django (port 8000, préfixe /api).
+Application FastAPI — même contrat que l'ancien Django (port 8002, préfixe /api).
 Lancer depuis le dossier backend/ :
-  uvicorn main:app --reload --host 127.0.0.1 --port 8000
+  uvicorn main:app --reload --host 127.0.0.1 --port 8002
 """
 from __future__ import annotations
 

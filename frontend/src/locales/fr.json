@@ -311,14 +311,15 @@
   },
   "tileCells": {
     "title": "Cases de la tuile {name}",
-    "hint": "Cliquez sur chaque case : rue (S) ou bâtiment (B). L'image est dans son orientation d'origine ; le générateur la fera tourner.",
+    "hint": "Cliquez sur chaque case : rue (S), bâtiment (B) ou muraille (W). L'image est dans son orientation d'origine ; le générateur la fera tourner.",
     "street": "Rue",
     "building": "Bâtiment",
+    "wall": "Muraille",
     "empty": "Non renseignée",
     "save": "Enregistrer",
     "clear": "Retirer la grille",
     "cancel": "Annuler",
-    "edit": "Configurer rues et bâtiments",
+    "edit": "Configurer rues, bâtiments et murailles",
     "saveFailed": "Enregistrement impossible. L'API est-elle démarrée ?"
   }
 }

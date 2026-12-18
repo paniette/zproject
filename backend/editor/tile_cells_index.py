@@ -1,4 +1,4 @@
-"""Grilles rue/bâtiment (`cells`) des tuiles, stockées dans frontend/public/packs-index.json."""
+"""Grilles rue/bâtiment/muraille (`cells`, lettres s, b, w) des tuiles, stockées dans frontend/public/packs-index.json."""
 from __future__ import annotations
 
 import json
@@ -9,7 +9,7 @@ import app_config
 
 TILE_CATEGORY = "01.tiles"
 INDEX_PATH = Path(app_config.BASE_DIR) / "frontend" / "public" / "packs-index.json"
-_ROW = re.compile(r"^[sb]{3}$")
+_ROW = re.compile(r"^[sbw]{3}$")
 
 
 def is_valid_cells(cells) -> bool:

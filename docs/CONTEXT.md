@@ -66,7 +66,7 @@ Prod sans FastAPI. Dev local **avec** API : `frontend/.env` → `VITE_STATIC_MOD
 
 **Règles** : jamais `/api/...` depuis un composant · tester statique **et** API · feature backend-only → UI masquée ou i18n · médias via `api.getAsset()` · nouveaux champs JSON → localStorage + scripts maps si besoin.
 
-**Pièges** : capture carte depuis onglet Mission (`CanvasGrid` en `v-show`, doit exporter quand même) · proxy Vite 5173→8000 uniquement en dev API · chemins packs : `bgmapeditor_tiles/`, `assets/`, ou `backend/media/` selon config.
+**Pièges** : capture carte depuis onglet Mission (`CanvasGrid` en `v-show`, doit exporter quand même) · proxy Vite 5173→8002 uniquement en dev API · chemins packs : `bgmapeditor_tiles/`, `assets/`, ou `backend/media/` selon config.
 
 Guide déploiement : [`README_STATIC.md`](README_STATIC.md).
 

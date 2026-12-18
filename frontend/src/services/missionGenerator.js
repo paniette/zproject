@@ -9,6 +9,8 @@ const TILE_CATEGORY = '01.tiles'
 const ROTATIONS = [0, 90, 180, 270]
 const LAYOUT_ATTEMPTS = 40
 const NODE_BUDGET = 500
+// Une fois un plan raccordé trouvé, on ne cherche un chemin de muraille que sur quelques essais de plus.
+const WALL_EXTRA_ATTEMPTS = 4
 
 const shuffle = (list, random) => {
   const a = [...list]
@@ -32,10 +34,53 @@ const gridAt = (cells, rotation) => {
   for (let i = 0; i < rotation / 90; i++) g = rotateGrid(g)
   return g
 }
-const streetTouches = (a, b) => a === 's' && b === 's'
-const fitsLeft = (left, g) => [0, 1, 2].some((i) => streetTouches(left[i][2], g[i][0]))
-const fitsTop = (top, g) => [0, 1, 2].some((j) => streetTouches(top[2][j], g[0][j]))
-const validCells = (cells) => Array.isArray(cells) && cells.length === 3 && cells.every((row) => /^[sb]{3}$/.test(row))
+// Raccord d'un côté commun, case par case : (a, b) pour chacune des 3 paires face à face.
+// - une muraille `w` ne touche qu'une muraille (le bord de la carte n'a pas de voisine : c'est permis) ;
+// - il faut au moins une rue face à une rue, ou une muraille face à une muraille qui prolonge le chemin.
+const wallsAgree = (a, b) => (a === 'w') === (b === 'w')
+const linkTouches = (a, b) => (a === 's' && b === 's') || (a === 'w' && b === 'w')
+const sideFits = (pairs) => pairs.every(([a, b]) => wallsAgree(a, b)) && pairs.some(([a, b]) => linkTouches(a, b))
+const fitsLeft = (left, g) => sideFits([0, 1, 2].map((i) => [left[i][2], g[i][0]]))
+const fitsTop = (top, g) => sideFits([0, 1, 2].map((j) => [top[2][j], g[0][j]]))
+
+const hasWalls = (placed) => placed.some((tile) => tile.grid.some((row) => row.includes('w')))
+
+/** Un groupe de `w` contiguës (d'une tuile à l'autre) touche-t-il deux bords opposés de la carte ? */
+function wallsSpanMap (placed, { cols, rows }) {
+  const width = cols * 3
+  const height = rows * 3
+  const wall = (x, y) => {
+    const tile = placed[Math.floor(y / 3) * cols + Math.floor(x / 3)]
+    return tile.grid[y % 3][x % 3] === 'w'
+  }
+  const seen = new Set()
+  for (let y0 = 0; y0 < height; y0++) {
+    for (let x0 = 0; x0 < width; x0++) {
+      if (!wall(x0, y0) || seen.has(y0 * width + x0)) continue
+      const edges = { left: false, right: false, top: false, bottom: false }
+      const stack = [[x0, y0]]
+      seen.add(y0 * width + x0)
+      while (stack.length) {
+        const [x, y] = stack.pop()
+        if (x === 0) edges.left = true
+        if (x === width - 1) edges.right = true
+        if (y === 0) edges.top = true
+        if (y === height - 1) edges.bottom = true
+        for (const [dy, dx] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+          const nx = x + dx
+          const ny = y + dy
+          if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue
+          if (seen.has(ny * width + nx) || !wall(nx, ny)) continue
+          seen.add(ny * width + nx)
+          stack.push([nx, ny])
+        }
+      }
+      if ((edges.left && edges.right) || (edges.top && edges.bottom)) return true
+    }
+  }
+  return false
+}
+const validCells = (cells) => Array.isArray(cells) && cells.length === 3 && cells.every((row) => /^[sbw]{3}$/.test(row))
 
 export function collectTileCandidates (packs) {
   const out = []
@@ -74,14 +119,25 @@ export function solveLayout (candidates, { cols, rows }, random) {
   const total = cols * rows
   if (new Set(candidates.map((c) => c.key)).size < total) return null
   const options = candidates.flatMap((c) => c.variants.map((v) => ({ c, v })))
+  // Plan raccordé mais dont les murailles ne traversent pas la carte : rendu si rien de mieux n'est trouvé.
+  let fallback = null
+  let fallbackAttempt = 0
 
   for (let attempt = 0; attempt < LAYOUT_ATTEMPTS; attempt++) {
+    if (fallback && attempt - fallbackAttempt > WALL_EXTRA_ATTEMPTS) break
     let budget = NODE_BUDGET
     const used = new Set()
     const placed = []
 
     const search = (index) => {
-      if (index === total) return true
+      if (index === total) {
+        if (!hasWalls(placed) || wallsSpanMap(placed, { cols, rows })) return true
+        if (!fallback) {
+          fallback = placed.slice(0, total)
+          fallbackAttempt = attempt
+        }
+        return false
+      }
       if (budget-- <= 0) return false
       const left = index % cols ? placed[index - 1].grid : null
       const top = index >= cols ? placed[index - cols].grid : null
@@ -99,7 +155,83 @@ export function solveLayout (candidates, { cols, rows }, random) {
 
     if (search(0)) return placed.slice(0, total)
   }
-  return null
+  return fallback
+}
+
+const NEIGHBORS = [[-1, 0], [1, 0], [0, -1], [0, 1]]
+const FACING = { '-1,0': 0, '0,1': 90, '1,0': 180, '0,-1': 270 }
+const DOOR_ROTATION_OFFSET = 180
+// Part de case depuis le centre de la rue vers le bâtiment. 0.5 pose le jeton sur la limite.
+// 0.3 le rapproche du mur d'environ une épaisseur, sans revenir à cheval.
+const DOOR_STREET_SHIFT = 0.3
+const FAMILIES = catalog.families
+
+const doorColorOf = (asset) => {
+  const name = asset.path.split('/').pop().replace(/\.[^.]+$/, '')
+  return name.match(/-(red|blue|green)$/i)?.[1].toLowerCase() || null
+}
+
+const doorsOfColor = (assets, color) => (assets || []).filter((asset) => doorColorOf(asset) === color)
+
+/** Bord extérieur de la carte : à gauche ou à droite, le jeton est tourné de 90°. */
+function edgeAnchor (slot) {
+  const side = slot.edgeLeft || slot.edgeRight
+  if (!slot.edge) return null
+  return {
+    left: slot.edgeLeft,
+    right: slot.edgeRight,
+    top: slot.edgeTop,
+    bottom: slot.edgeBottom,
+    rotation: side ? 90 : 0
+  }
+}
+
+/** Position dans la case. `flush` colle le jeton au bord ; sinon il est centré. */
+function anchorInCell (p, size, cellX, cellY, tileSize) {
+  const tokenW = size ? size.width / tileSize : 0
+  const tokenH = size ? size.height / tileSize : 0
+  const centered = {
+    x: size ? (cellX - tokenW) / 2 : 0,
+    y: size ? (cellY - tokenH) / 2 : 0,
+    rotation: p.rotation || 0
+  }
+  const flush = p.flush
+  if (!flush || !size) return centered
+  const rot = flush.rotation || 0
+  if (rot % 180 === 0) {
+    return {
+      x: flush.left ? 0 : flush.right ? cellX - tokenW : centered.x,
+      y: flush.top ? 0 : flush.bottom ? cellY - tokenH : centered.y,
+      rotation: rot
+    }
+  }
+  const visW = tokenH
+  const visH = tokenW
+  return {
+    x: flush.left ? visW / 2 - tokenW / 2 : flush.right ? cellX - visW / 2 - tokenW / 2 : centered.x,
+    y: flush.top ? visH / 2 - tokenH / 2 : flush.bottom ? cellY - visH / 2 - tokenH / 2 : centered.y,
+    rotation: rot
+  }
+}
+
+const familyOf = (path) => FAMILIES.byPack[path.split('/')[0]] || FAMILIES.default
+
+export function dominantFamily (layout) {
+  const count = {}
+  for (const tile of layout) count[familyOf(tile.path)] = (count[familyOf(tile.path)] || 0) + 1
+  const top = Math.max(...Object.values(count))
+  const leaders = Object.keys(count).filter((family) => count[family] === top)
+  return leaders.includes(FAMILIES.default) ? FAMILIES.default : leaders[0]
+}
+
+function assetsFor (role, tokenAssets, family) {
+  const all = tokenAssets[role] || []
+  for (const f of [family, FAMILIES.default]) {
+    const pack = FAMILIES.rules[f]?.tokenPacks?.[role]
+    const inPack = pack ? all.filter((asset) => asset.path.startsWith(`${pack}/`)) : []
+    if (inPack.length) return inPack
+  }
+  return all
 }
 
 const buildSlots = (layout, { cols, rows }) =>
@@ -108,36 +240,139 @@ const buildSlots = (layout, { cols, rows }) =>
       [0, 1, 2].map((c) => {
         const gridCol = (index % cols) * 3 + c
         const gridRow = Math.floor(index / cols) * 3 + r
-        const street = tile.grid[r][c] === 's'
-        const onEdge = gridCol === 0 || gridRow === 0 || gridCol === cols * 3 - 1 || gridRow === rows * 3 - 1
+        const kind = tile.grid[r][c]
+        const edgeLeft = gridCol === 0
+        const edgeRight = gridCol === cols * 3 - 1
+        const edgeTop = gridRow === 0
+        const edgeBottom = gridRow === rows * 3 - 1
+        const onEdge = edgeLeft || edgeRight || edgeTop || edgeBottom
         return {
           tile: index,
           r,
           c,
-          edgeStreet: street && onEdge,
-          door:
-            tile.grid[r][c] === 'b' &&
-            [[-1, 0], [1, 0], [0, -1], [0, 1]].some(([dr, dc]) => tile.grid[r + dr]?.[c + dc] === 's')
+          gridRow,
+          gridCol,
+          kind,
+          building: kind === 'b',
+          edge: onEdge,
+          edgeLeft,
+          edgeRight,
+          edgeTop,
+          edgeBottom,
+          edgeStreet: kind === 's' && onEdge
         }
       })
     )
   )
 
+/** Groupes de cases `b` contiguës dans une même tuile : un groupe = un bâtiment. */
+function buildingsOf (slots, tileIndex) {
+  const pending = new Map(
+    slots.filter((s) => s.tile === tileIndex && s.building).map((s) => [`${s.gridRow},${s.gridCol}`, s])
+  )
+  const buildings = []
+  while (pending.size) {
+    const [key, start] = pending.entries().next().value
+    pending.delete(key)
+    const building = [start]
+    const stack = [start]
+    while (stack.length) {
+      const cell = stack.pop()
+      for (const [dr, dc] of NEIGHBORS) {
+        const nextKey = `${cell.gridRow + dr},${cell.gridCol + dc}`
+        const next = pending.get(nextKey)
+        if (!next) continue
+        pending.delete(nextKey)
+        building.push(next)
+        stack.push(next)
+      }
+    }
+    buildings.push(building)
+  }
+  return buildings
+}
+
+/** Une porte rouge par bâtiment des tuiles dont la famille en veut, sur une rue collée (de préférence sur la même tuile). */
+function placeDoors (layout, slots, free, assets, random) {
+  const reds = doorsOfColor(assets, 'red')
+  if (!reds.length) return []
+  const byPosition = new Map(slots.map((s) => [`${s.gridRow},${s.gridCol}`, s]))
+  const doors = []
+
+  layout.forEach((tile, index) => {
+    if (!FAMILIES.rules[familyOf(tile.path)]?.doors) return
+    for (const building of buildingsOf(slots, index)) {
+      const options = building
+        .flatMap((cell) =>
+          NEIGHBORS.map(([dr, dc]) => ({
+            street: byPosition.get(`${cell.gridRow + dr},${cell.gridCol + dc}`),
+            toward: [-dr, -dc]
+          }))
+        )
+        .filter(({ street }) => street?.kind === 's' && free.includes(street))
+      const sameTile = options.filter(({ street }) => street.tile === index)
+      const pool = sameTile.length ? sameTile : options
+      if (!pool.length) continue
+
+      const { street, toward } = pick(pool, random)
+      free.splice(free.indexOf(street), 1)
+      const asset = pick(reds, random)
+      doors.push({
+        role: 'door',
+        path: asset.path,
+        category: asset.category,
+        tile: street.tile,
+        buildingTile: index,
+        r: street.r,
+        c: street.c,
+        shift: toward,
+        shiftScale: DOOR_STREET_SHIFT,
+        rotation: (FACING[toward.join(',')] + DOOR_ROTATION_OFFSET) % 360
+      })
+    }
+  })
+  return doors
+}
+
+/** Au plus une porte bleue et une verte, seulement si la mission donne la clé de cette couleur. */
+function paintKeyDoors (doors, entries, firstTileOf, assets, random) {
+  const taken = new Set()
+  const jobs = []
+  for (const entry of entries) {
+    if (entry.sameTileAs && firstTileOf[entry.sameTileAs] === undefined) continue
+    const tile = entry.sameTileAs ? firstTileOf[entry.sameTileAs] : undefined
+    for (const color of new Set(entry.keys || [])) {
+      if (!jobs.some((job) => job.color === color)) jobs.push({ color, tile })
+    }
+  }
+  for (const { color, tile } of shuffle(jobs, random)) {
+    const pool = doorsOfColor(assets, color)
+    const freeDoors = doors.filter((door) => !taken.has(door))
+    const preferred = tile === undefined ? freeDoors : freeDoors.filter((door) => door.buildingTile === tile)
+    if (!pool.length || !preferred.length) continue
+    const door = pick(preferred, random)
+    const asset = pick(pool, random)
+    door.path = asset.path
+    door.category = asset.category
+    taken.add(door)
+  }
+}
+
 export function placeTokens (mission, layout, format, tokenAssets, random, strict) {
   const requires = new Set(mission.requires)
-  const free = shuffle(buildSlots(layout, format), random)
+  const slots = buildSlots(layout, format)
+  // Les murailles ne portent ni jeton ni porte : on ne peut pas y monter partout.
+  const free = shuffle(slots.filter((slot) => slot.kind !== 'w'), random)
+  const family = dominantFamily(layout)
   const firstTileOf = {}
   const counts = {}
   const placements = []
+  const doorEntries = mission.place.filter((entry) => entry.role === 'door')
 
-  const hasDoors = mission.place.some((entry) => entry.role === 'door')
-  const entries = hasDoors || !catalog.randomDoors
-    ? mission.place
-    : [...mission.place, { role: 'door', count: catalog.randomDoors, optional: true }]
-
-  for (const entry of entries) {
+  for (const entry of mission.place) {
+    if (entry.role === 'door') continue
     const token = catalog.tokens[entry.role] || {}
-    const assets = tokenAssets[entry.role] || []
+    const assets = assetsFor(entry.role, tokenAssets, family)
     const wanted = assets.length ? Math.min(rollCount(entry.count, random), token.max ?? Infinity) : 0
     let allowed = layout.map((_, i) => i)
     if (entry.sameTileAs) allowed = firstTileOf[entry.sameTileAs] === undefined ? [] : [firstTileOf[entry.sameTileAs]]
@@ -145,24 +380,45 @@ export function placeTokens (mission, layout, format, tokenAssets, random, stric
       allowed = allowed.filter((i) => i !== firstTileOf[entry.otherTileThan])
     }
 
+    const candidates = token.prefer
+      ? [...free.filter((slot) => slot[token.prefer]), ...free.filter((slot) => !slot[token.prefer])]
+      : [...free]
     const usedTiles = new Set()
     let got = 0
-    for (let i = 0; i < free.length && got < wanted; i++) {
-      const slot = free[i]
+    for (const slot of candidates) {
+      if (got >= wanted) break
       if (!allowed.includes(slot.tile)) continue
       if (token.slot && !slot[token.slot]) continue
       if (entry.onePerTile && usedTiles.has(slot.tile)) continue
-      free.splice(i--, 1)
+      free.splice(free.indexOf(slot), 1)
       usedTiles.add(slot.tile)
       const asset = pick(assets, random)
-      placements.push({ role: entry.role, path: asset.path, category: asset.category, tile: slot.tile, r: slot.r, c: slot.c })
+      placements.push({
+        role: entry.role,
+        path: asset.path,
+        category: asset.category,
+        tile: slot.tile,
+        r: slot.r,
+        c: slot.c,
+        flush: token.flush === 'mapEdge' ? edgeAnchor(slot) : null
+      })
       if (firstTileOf[entry.role] === undefined) firstTileOf[entry.role] = slot.tile
       got++
     }
 
     counts[entry.role] = (counts[entry.role] || 0) + got
-    if (got < wanted && !entry.optional && (strict || (requires.has(entry.role) && !got))) return null
+    if (got < wanted && (strict || (requires.has(entry.role) && !got))) return null
   }
+
+  const doorAssets = assetsFor('door', tokenAssets, family)
+  const doors = placeDoors(layout, slots, free, doorAssets, random)
+  paintKeyDoors(doors, doorEntries, firstTileOf, doorAssets, random)
+  const doorsOk = doorEntries.every(
+    (entry) => !entry.sameTileAs || !strict || doors.some((door) => door.buildingTile === firstTileOf[entry.sameTileAs])
+  )
+  if (!doorsOk) return null
+  placements.push(...doors)
+  counts.door = doors.length
 
   if (![...requires].every((role) => counts[role] > 0)) return null
   return { placements, counts }
@@ -263,15 +519,14 @@ async function buildScenario ({ mission, format, layout, placed, packs, tileSize
     const size = sizes.get(p.path)
     const cellX = stepX / 3
     const cellY = stepY / 3
-    const offsetX = size ? (cellX - size.width / tileSize) / 2 : 0
-    const offsetY = size ? (cellY - size.height / tileSize) / 2 : 0
+    const anchor = anchorInCell(p, size, cellX, cellY, tileSize)
     return {
       id: uid('obj', random),
       type: p.category,
       asset: p.path,
-      x: round3(tiles[p.tile].x + p.c * cellX + offsetX),
-      y: round3(tiles[p.tile].y + p.r * cellY + offsetY),
-      rotation: 0
+      x: round3(tiles[p.tile].x + p.c * cellX + anchor.x + (p.shift?.[1] || 0) * cellX * (p.shiftScale ?? 0.5)),
+      y: round3(tiles[p.tile].y + p.r * cellY + anchor.y + (p.shift?.[0] || 0) * cellY * (p.shiftScale ?? 0.5)),
+      rotation: anchor.rotation
     }
   })
 

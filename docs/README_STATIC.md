@@ -29,7 +29,7 @@
 - Boutons d'upload désactivés
 
 ✅ **Mode normal (VITE_STATIC_MODE=false) :**
-- Packs chargés depuis l'API FastAPI (`uvicorn` sur le port 8000)
+- Packs chargés depuis l'API FastAPI (`uvicorn` sur le port 8002)
 - Cartes sauvegardées sur le serveur
 - Boutons d'upload actifs
 

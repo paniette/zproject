@@ -35,10 +35,10 @@ Les dépendances sont listées dans `requirements.txt` :
 
 ```bash
 cd backend
-python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+python -m uvicorn main:app --reload --host 127.0.0.1 --port 8002
 ```
 
-Le serveur sera accessible sur `http://127.0.0.1:8000` (le proxy Vite du frontend pointe vers ce port).
+Le serveur sera accessible sur `http://127.0.0.1:8002` (le proxy Vite du frontend pointe vers ce port).
 
 ## Frontend (Vue.js)
 
@@ -62,6 +62,6 @@ Le frontend sera accessible sur `http://localhost:5173`
 
 Si vous obtenez une erreur 405 (Method Not Allowed) lors de l'upload :
 
-1. Vérifiez que le serveur FastAPI est démarré (`uvicorn` sur le port 8000)
+1. Vérifiez que le serveur FastAPI est démarré (`uvicorn` sur le port 8002)
 2. Vérifiez que les dépendances sont installées : `pip show fastapi`
 3. Vérifiez que CORS est configuré dans `backend/app_config.py` (origines alignées avec Vite)

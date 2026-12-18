@@ -202,7 +202,7 @@ class TileCellsBody(BaseModel):
 @router.put("/packs/{pack_id}/tiles/cells/")
 def put_tile_cells(pack_id: str, body: TileCellsBody):
     if body.cells is not None and not is_valid_cells(body.cells):
-        raise HTTPException(status_code=400, detail="cells must be 3 rows of 3 letters among s, b")
+        raise HTTPException(status_code=400, detail="cells must be 3 rows of 3 letters among s, b, w")
     try:
         save_tile_cells(pack_id, body.path, body.cells)
     except LookupError as e:

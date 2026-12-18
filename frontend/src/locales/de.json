@@ -311,14 +311,15 @@
   },
   "tileCells": {
     "title": "Felder der Kachel {name}",
-    "hint": "Jedes Feld anklicken: Straße (S) oder Gebäude (B). Das Bild ist in Originalausrichtung; der Generator dreht es.",
+    "hint": "Jedes Feld anklicken: Straße (S), Gebäude (B) oder Stadtmauer (W). Das Bild ist in Originalausrichtung; der Generator dreht es.",
     "street": "Straße",
     "building": "Gebäude",
+    "wall": "Stadtmauer",
     "empty": "Nicht gesetzt",
     "save": "Speichern",
     "clear": "Raster entfernen",
     "cancel": "Abbrechen",
-    "edit": "Straßen und Gebäude festlegen",
+    "edit": "Straßen, Gebäude und Stadtmauern festlegen",
     "saveFailed": "Speichern nicht möglich. Läuft die API?"
   }
 }

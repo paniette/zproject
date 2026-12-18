@@ -1,6 +1,6 @@
 # Référence backend FastAPI (API + modules)
 
-Ce document décrit l’**API REST** exposée sous le préfixe **`/api/`** (routeurs dans [`backend/routes/`](../backend/routes/), point d’entrée [`backend/main.py`](../backend/main.py)) et résume les **modules Python** (`api/parsers`, `editor`, `routes`). En développement, le frontend Vite proxy en général `/api` vers `http://127.0.0.1:8000`.
+Ce document décrit l’**API REST** exposée sous le préfixe **`/api/`** (routeurs dans [`backend/routes/`](../backend/routes/), point d’entrée [`backend/main.py`](../backend/main.py)) et résume les **modules Python** (`api/parsers`, `editor`, `routes`). En développement, le frontend Vite proxy en général `/api` vers `http://127.0.0.1:8002`.
 
 ## Régénérer l’aperçu des symboles
 
@@ -176,7 +176,7 @@ Bloc régénéré par `python scripts/generate_backend_doc.py --write`. Chaque e
 - `ensure_directory()` — Create directory if it doesn't exist.
 
 ### `backend/main.py`
-*Module : Application FastAPI — même contrat que l'ancien Django (port 8000, préfixe /api).*
+*Module : Application FastAPI — même contrat que l'ancien Django (port 8002, préfixe /api).*
 
 - `lifespan()` — *non documenté*
 

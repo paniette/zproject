@@ -1844,7 +1844,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "21V.png"
+            "pair": "21V.png",
+            "cells": [
+              "bbs",
+              "sss",
+              "bbs"
+            ]
           },
           {
             "name": "21V.png",
@@ -1876,7 +1881,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "23V.png"
+            "pair": "23V.png",
+            "cells": [
+              "sbb",
+              "sss",
+              "bbs"
+            ]
           },
           {
             "name": "23V.png",
@@ -2102,7 +2112,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "2R.png"
+            "pair": "2R.png",
+            "cells": [
+              "bsb",
+              "bsb",
+              "ssb"
+            ]
           },
           {
             "name": "3R.png",
@@ -2123,7 +2138,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "3R.png"
+            "pair": "3R.png",
+            "cells": [
+              "bss",
+              "bsb",
+              "ssb"
+            ]
           },
           {
             "name": "4R.png",
@@ -2144,7 +2164,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "4R.png"
+            "pair": "4R.png",
+            "cells": [
+              "bsb",
+              "sss",
+              "bsb"
+            ]
           },
           {
             "name": "5R.png",
@@ -2165,7 +2190,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "5R.png"
+            "pair": "5R.png",
+            "cells": [
+              "bsb",
+              "bbb",
+              "bsb"
+            ]
           },
           {
             "name": "6R.png",
@@ -2212,7 +2242,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "7R.png"
+            "pair": "7R.png",
+            "cells": [
+              "bsb",
+              "sss",
+              "bsb"
+            ]
           },
           {
             "name": "8R.png",
@@ -2233,7 +2268,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "8R.png"
+            "pair": "8R.png",
+            "cells": [
+              "bbb",
+              "bbs",
+              "bbb"
+            ]
           },
           {
             "name": "9R.png",
@@ -2241,7 +2281,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "9V.png"
+            "pair": "9V.png",
+            "cells": [
+              "bbb",
+              "bss",
+              "bsb"
+            ]
           },
           {
             "name": "9V.png",
@@ -2249,7 +2294,12 @@
             "thumbnail": null,
             "rotations": {},
             "max": 1,
-            "pair": "9R.png"
+            "pair": "9R.png",
+            "cells": [
+              "sbb",
+              "sss",
+              "sbb"
+            ]
           }
         ],
         "01B.vaults": [
@@ -3235,7 +3285,12 @@
               "270": "G-Zombicide-EE/01.tiles/35R.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sss",
+              "sww",
+              "sws"
+            ]
           },
           {
             "name": "35V.png",
@@ -3248,7 +3303,12 @@
               "270": "G-Zombicide-EE/01.tiles/35V.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sss",
+              "ssb",
+              "sss"
+            ]
           },
           {
             "name": "36R.png",
@@ -3274,7 +3334,12 @@
               "270": "G-Zombicide-EE/01.tiles/36V.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "bss",
+              "sss",
+              "sbb"
+            ]
           },
           {
             "name": "37R.png",
@@ -3313,7 +3378,12 @@
               "270": "G-Zombicide-EE/01.tiles/38R.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sss",
+              "sbs",
+              "sss"
+            ]
           },
           {
             "name": "38V.png",
@@ -3326,7 +3396,12 @@
               "270": "G-Zombicide-EE/01.tiles/38V.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "bss",
+              "bss",
+              "sss"
+            ]
           }
         ],
         "04.other tokens": [
@@ -5776,7 +5851,12 @@
               "270": "G-Zombicide-WD/01.tiles/26R.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sss",
+              "sss",
+              "bsb"
+            ]
           },
           {
             "name": "26V.png",
@@ -5789,7 +5869,12 @@
               "270": "G-Zombicide-WD/01.tiles/26V.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "bbs",
+              "sss",
+              "sss"
+            ]
           },
           {
             "name": "27R.png",
@@ -5802,7 +5887,12 @@
               "270": "G-Zombicide-WD/01.tiles/27R.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sbb",
+              "sss",
+              "sss"
+            ]
           },
           {
             "name": "27V.png",
@@ -5815,7 +5905,12 @@
               "270": "G-Zombicide-WD/01.tiles/27V.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sbb",
+              "sss",
+              "bbb"
+            ]
           },
           {
             "name": "28R.png",
@@ -5828,7 +5923,12 @@
               "270": "G-Zombicide-WD/01.tiles/28R.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sss",
+              "www",
+              "sss"
+            ]
           },
           {
             "name": "28V.png",
@@ -5841,7 +5941,12 @@
               "270": "G-Zombicide-WD/01.tiles/28V.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sss",
+              "sss",
+              "bsb"
+            ]
           },
           {
             "name": "29R.png",
@@ -5854,7 +5959,12 @@
               "270": "G-Zombicide-WD/01.tiles/29R.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sss",
+              "www",
+              "sss"
+            ]
           },
           {
             "name": "29V.png",
@@ -5867,7 +5977,12 @@
               "270": "G-Zombicide-WD/01.tiles/29V.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sss",
+              "sbs",
+              "sss"
+            ]
           },
           {
             "name": "30R.png",
@@ -5880,7 +5995,12 @@
               "270": "G-Zombicide-WD/01.tiles/30R.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "bsb",
+              "bsb",
+              "bsb"
+            ]
           },
           {
             "name": "30V.png",
@@ -5893,7 +6013,12 @@
               "270": "G-Zombicide-WD/01.tiles/30V.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "ssb",
+              "ssb",
+              "sss"
+            ]
           },
           {
             "name": "31R.png",
@@ -5906,7 +6031,12 @@
               "270": "G-Zombicide-WD/01.tiles/31R.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sss",
+              "bsb",
+              "ssb"
+            ]
           },
           {
             "name": "31V.png",
@@ -5919,7 +6049,12 @@
               "270": "G-Zombicide-WD/01.tiles/31V.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sss",
+              "sss",
+              "bbb"
+            ]
           },
           {
             "name": "32R.png",
@@ -5932,7 +6067,12 @@
               "270": "G-Zombicide-WD/01.tiles/32R.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "ssb",
+              "sss",
+              "bbb"
+            ]
           },
           {
             "name": "32V.png",
@@ -5945,7 +6085,12 @@
               "270": "G-Zombicide-WD/01.tiles/32V.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "bss",
+              "bss",
+              "sss"
+            ]
           },
           {
             "name": "33R.png",
@@ -5958,7 +6103,12 @@
               "270": "G-Zombicide-WD/01.tiles/33R.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "bss",
+              "sss",
+              "bbb"
+            ]
           },
           {
             "name": "33V.png",
@@ -5971,7 +6121,12 @@
               "270": "G-Zombicide-WD/01.tiles/33V.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sss",
+              "www",
+              "sss"
+            ]
           },
           {
             "name": "34R.png",
@@ -5984,7 +6139,12 @@
               "270": "G-Zombicide-WD/01.tiles/34R.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "ssb",
+              "sss",
+              "bss"
+            ]
           },
           {
             "name": "34V.png",
@@ -5997,7 +6157,12 @@
               "270": "G-Zombicide-WD/01.tiles/34V.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "bsb",
+              "sss",
+              "bsb"
+            ]
           }
         ],
         "04.other tokens": [
