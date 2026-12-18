@@ -89,6 +89,8 @@ export const localStorageService = {
         mapData.metadata.created = mapData.metadata.modified
       }
       
+      if (mapData.mission) mapData.mission.mapImageDataUrl = null
+
       // Save map
       const key = `${STORAGE_KEY_PREFIX}${mapId}`
       localStorage.setItem(key, JSON.stringify(mapData))

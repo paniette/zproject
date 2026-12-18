@@ -3,7 +3,7 @@
  */
 
 export function buildMapPayload (mapStore) {
-  return {
+  const payload = {
     id: mapStore.currentMapId || undefined,
     name: mapStore.mapName,
     pack: mapStore.currentPack,
@@ -17,6 +17,8 @@ export function buildMapPayload (mapStore) {
     gridOffsetY: mapStore.gridOffsetY,
     mission: JSON.parse(JSON.stringify(mapStore.mission))
   }
+  if (payload.mission) payload.mission.mapImageDataUrl = null
+  return payload
 }
 
 function downloadTextFile (filename, text, mime) {
