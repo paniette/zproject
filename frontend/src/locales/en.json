@@ -31,6 +31,7 @@
     "generateScenario": "Generate scenario",
     "generateScenarioConfirm": "Generate a random scenario? The current map and mission will be fully replaced (can be undone).",
     "generateScenarioFailed": "Could not generate a scenario: no compatible tile combination was found in the fantasy packs.",
+    "generateScenarioNoCells": "Could not generate a scenario: tiles in the selected expansions have no street / building grid yet. Set one on each tile in the panel.",
     "loadMap": "Open a map",
     "saveMap": "Save (Ctrl+S)",
     "exportPng": "Export map as PNG",
@@ -93,7 +94,8 @@
     "filterByGameType": "Filter by game type",
     "tileAlreadyOnMap": "This tile (front or back) is already on the map",
     "addCustomAsset": "Add a custom asset in this category",
-    "add": "Add"
+    "add": "Add",
+    "useInGenerator": "Use this expansion to generate a scenario. Untick it if you do not have it at the table."
   },
   "propertyPanel": {
     "title": "Properties",

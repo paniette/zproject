@@ -30,6 +30,15 @@
         <div class="pack-header" @click="togglePack(pack.id)">
           <span class="pack-icon">{{ isPackOpen(pack.id) ? '▼' : '▶' }}</span>
           <span class="pack-name">{{ pack.name }}</span>
+          <input
+            type="checkbox"
+            class="pack-generator-toggle"
+            :checked="isPackEnabled(pack.id)"
+            :title="$t('assetPanel.useInGenerator')"
+            :aria-label="$t('assetPanel.useInGenerator')"
+            @click.stop
+            @change="setPackEnabled(pack.id, $event.target.checked)"
+          />
         </div>
         <div v-if="isPackOpen(pack.id)" class="pack-categories">
           <div v-for="category in getCategories(pack.id)" :key="category" class="category-item">
@@ -118,6 +127,7 @@ import { useMapStore } from '@/stores/mapStore'
 import { useToolStore } from '@/stores/toolStore'
 import { config } from '@/config'
 import api from '@/services/api'
+import { isPackEnabled, setPackEnabled } from '@/services/generatorPacks'
 import PackUploader from './PackUploader.vue'
 import TileCellsModal from './TileCellsModal.vue'
 import { collectUsedTilePairKeys, isTilePairLocked as tilePairLocked } from '@/utils/tilePairs'
@@ -563,6 +573,15 @@ const isSelected = (asset) => {
 
 .pack-icon {
   font-size: 12px;
+}
+
+.pack-generator-toggle {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--primary-color);
 }
 
 .pack-name {

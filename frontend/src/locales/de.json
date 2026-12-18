@@ -31,6 +31,7 @@
     "generateScenario": "Szenario generieren",
     "generateScenarioConfirm": "Zufälliges Szenario generieren? Die aktuelle Karte und Mission werden vollständig ersetzt (rückgängig machbar).",
     "generateScenarioFailed": "Szenario konnte nicht generiert werden: In den Fantasy-Paketen wurde keine passende Kachelkombination gefunden.",
+    "generateScenarioNoCells": "Szenario konnte nicht generiert werden: Die Kacheln der ausgewählten Erweiterungen haben noch kein Straßen-/Gebäude-Raster. Lege es Kachel für Kachel im Panel fest.",
     "loadMap": "Karte öffnen",
     "saveMap": "Speichern (Ctrl+S)",
     "exportPng": "Karte als PNG exportieren",
@@ -93,7 +94,8 @@
     "filterByGameType": "Nach Spieltyp filtern",
     "tileAlreadyOnMap": "Dieses Plättchen (Vorder- oder Rückseite) ist bereits auf der Karte",
     "addCustomAsset": "Eigenes Asset in dieser Kategorie hinzufügen",
-    "add": "Hinzufügen"
+    "add": "Hinzufügen",
+    "useInGenerator": "Diese Erweiterung für die Szenario-Generierung verwenden. Abwählen, wenn du sie nicht am Tisch hast."
   },
   "propertyPanel": {
     "title": "Eigenschaften",

@@ -31,6 +31,7 @@
     "generateScenario": "Generar escenario",
     "generateScenarioConfirm": "¿Generar un escenario aleatorio? El mapa y la misión actuales se reemplazarán por completo (se puede deshacer).",
     "generateScenarioFailed": "No se pudo generar un escenario: no se encontró ninguna combinación de losetas compatible en los packs de fantasía.",
+    "generateScenarioNoCells": "No se pudo generar un escenario: las losetas de las expansiones marcadas aún no tienen cuadrícula de calle / edificio. Configúrala loseta por loseta en el panel.",
     "loadMap": "Abrir mapa",
     "saveMap": "Guardar (Ctrl+S)",
     "exportPng": "Exportar mapa como PNG",
@@ -93,7 +94,8 @@
     "filterByGameType": "Filtrar por tipo de juego",
     "tileAlreadyOnMap": "Esta baldosa (anverso o reverso) ya está en el mapa",
     "addCustomAsset": "Añadir un asset personalizado en esta categoría",
-    "add": "Añadir"
+    "add": "Añadir",
+    "useInGenerator": "Usar esta expansión para generar un escenario. Desmárcala si no la tienes en la mesa."
   },
   "propertyPanel": {
     "title": "Propiedades",

@@ -31,6 +31,7 @@
     "generateScenario": "Générer un scénario",
     "generateScenarioConfirm": "Générer un scénario aléatoire ? La carte et la mission actuelles seront entièrement remplacées (annulable avec Annuler).",
     "generateScenarioFailed": "Impossible de générer un scénario : aucune combinaison de tuiles compatible n'a été trouvée dans les packs fantasy.",
+    "generateScenarioNoCells": "Impossible de générer un scénario : les tuiles des extensions cochées n'ont pas encore de grille rue / bâtiment. Configure-les tuile par tuile dans le panneau.",
     "loadMap": "Ouvrir une carte",
     "saveMap": "Sauvegarder (Ctrl+S)",
     "exportPng": "Export de la carte en PNG",
@@ -93,7 +94,8 @@
     "filterByGameType": "Filtrer par type de jeu",
     "tileAlreadyOnMap": "Cette tuile (recto ou verso) est déjà sur la carte",
     "addCustomAsset": "Ajouter un asset personnalisé dans cette catégorie",
-    "add": "Ajouter"
+    "add": "Ajouter",
+    "useInGenerator": "Utiliser cette extension pour générer un scénario. Décochez-la si vous ne l'avez pas sur la table."
   },
   "propertyPanel": {
     "title": "Propriétés",

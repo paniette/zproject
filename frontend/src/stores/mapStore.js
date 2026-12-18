@@ -273,6 +273,11 @@ export const useMapStore = defineStore('map', {
       this.mission = mergeMissionFromPayload({ ...this.mission, ...updates })
     },
 
+    /** Image de carte calculée automatiquement : ni historique (Annuler), ni passage en « modifié ». */
+    setMapImage (dataUrl) {
+      this.mission = mergeMissionFromPayload({ ...this.mission, mapImageDataUrl: dataUrl })
+    },
+
     patchMission (partial) {
       this._recordBeforeMutation()
       this.isUnsaved = true

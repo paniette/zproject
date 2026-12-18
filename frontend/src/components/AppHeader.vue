@@ -61,7 +61,7 @@
                 <span class="nav-tab-hint">{{ $t('header.tabMapHint') }}</span>
               </span>
             </router-link>
-            <router-link to="/mission" class="nav-tab" active-class="nav-tab-active" role="tab">
+            <router-link to="/mission" class="nav-tab" active-class="nav-tab-active" role="tab" @click="ensureMapCaptured">
               <MenuGlyph name="editorMission" class="nav-tab-icon" />
               <span class="nav-tab-text">
                 <span class="nav-tab-title">{{ $t('header.tabMission') }}</span>
@@ -235,7 +235,7 @@ import { runScenarioGenerator } from '@/services/missionGenerator'
 import { config } from '@/config'
 import api from '@/services/api'
 import { requestCanvasExportWithoutGrid } from '@/services/canvasExport'
-import { printMissionPdf } from '@/services/missionPrint'
+import { printMissionPdf, ensureMapCaptured } from '@/services/missionPrint'
 import { pushVersion } from '@/services/mapVersions'
 import { exportScenarioJson as downloadScenarioJson, buildMapPayload } from '@/services/scenarioJson'
 import { mapPayloadToXml } from '@/utils/mapExportXml'
@@ -474,8 +474,8 @@ async function generateScenario () {
       tileSize: mapStore.tileSize,
       locale: langStore.locale
     })
-    if (!result) {
-      alert(t('header.generateScenarioFailed'))
+    if (!result?.tiles) {
+      alert(t(result?.reason === 'noCells' ? 'header.generateScenarioNoCells' : 'header.generateScenarioFailed'))
       return
     }
     mapStore.applyGenerated(result.tiles, result.objects, result.mission)
@@ -545,8 +545,8 @@ const saveMap = async () => {
   }
 }
 
-function exportMissionPdf () {
-  const result = printMissionPdf()
+async function exportMissionPdf () {
+  const result = await printMissionPdf()
   if (!result.ok) {
     alert(t('header.exportPdfError'))
   }

@@ -1,6 +1,7 @@
 import catalog from '@/data/mission-generator/fantasy.json'
 import api from '@/services/api'
 import { getPackGameTypeFromPack } from '@/config/gameTypes'
+import { isPackEnabled } from '@/services/generatorPacks'
 import { zombicideTilePairKey } from '@/utils/tilePairs'
 import { deriveTilesFromLayers, deriveMaterialRequiredFromLayers } from '@/utils/mission'
 
@@ -9,8 +10,6 @@ const TILE_CATEGORY = '01.tiles'
 const ROTATIONS = [0, 90, 180, 270]
 const LAYOUT_ATTEMPTS = 40
 const NODE_BUDGET = 500
-// Une fois un plan raccordé trouvé, on ne cherche un chemin de muraille que sur quelques essais de plus.
-const WALL_EXTRA_ATTEMPTS = 4
 
 const shuffle = (list, random) => {
   const a = [...list]
@@ -34,51 +33,33 @@ const gridAt = (cells, rotation) => {
   for (let i = 0; i < rotation / 90; i++) g = rotateGrid(g)
   return g
 }
-// Raccord d'un côté commun, case par case : (a, b) pour chacune des 3 paires face à face.
-// - une muraille `w` ne touche qu'une muraille (le bord de la carte n'a pas de voisine : c'est permis) ;
-// - il faut au moins une rue face à une rue, ou une muraille face à une muraille qui prolonge le chemin.
+// Raccord d'un côté commun.
+// - une rue face à une rue, ou une muraille face à une muraille, suffit pour lier les tuiles ;
+// - chaque w face à une tuile doit toucher un w. Sinon ce n'est pas le bord de la carte : on tourne ou on change de tuile.
 const wallsAgree = (a, b) => (a === 'w') === (b === 'w')
 const linkTouches = (a, b) => (a === 's' && b === 's') || (a === 'w' && b === 'w')
 const sideFits = (pairs) => pairs.every(([a, b]) => wallsAgree(a, b)) && pairs.some(([a, b]) => linkTouches(a, b))
 const fitsLeft = (left, g) => sideFits([0, 1, 2].map((i) => [left[i][2], g[i][0]]))
 const fitsTop = (top, g) => sideFits([0, 1, 2].map((j) => [top[2][j], g[0][j]]))
 
-const hasWalls = (placed) => placed.some((tile) => tile.grid.some((row) => row.includes('w')))
+const edgeLetters = (grid, side) => {
+  if (side === 'left') return [0, 1, 2].map((i) => grid[i][0])
+  if (side === 'right') return [0, 1, 2].map((i) => grid[i][2])
+  if (side === 'top') return [...grid[0]]
+  return [...grid[2]]
+}
 
-/** Un groupe de `w` contiguës (d'une tuile à l'autre) touche-t-il deux bords opposés de la carte ? */
-function wallsSpanMap (placed, { cols, rows }) {
-  const width = cols * 3
-  const height = rows * 3
-  const wall = (x, y) => {
-    const tile = placed[Math.floor(y / 3) * cols + Math.floor(x / 3)]
-    return tile.grid[y % 3][x % 3] === 'w'
-  }
-  const seen = new Set()
-  for (let y0 = 0; y0 < height; y0++) {
-    for (let x0 = 0; x0 < width; x0++) {
-      if (!wall(x0, y0) || seen.has(y0 * width + x0)) continue
-      const edges = { left: false, right: false, top: false, bottom: false }
-      const stack = [[x0, y0]]
-      seen.add(y0 * width + x0)
-      while (stack.length) {
-        const [x, y] = stack.pop()
-        if (x === 0) edges.left = true
-        if (x === width - 1) edges.right = true
-        if (y === 0) edges.top = true
-        if (y === height - 1) edges.bottom = true
-        for (const [dy, dx] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
-          const nx = x + dx
-          const ny = y + dy
-          if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue
-          if (seen.has(ny * width + nx) || !wall(nx, ny)) continue
-          seen.add(ny * width + nx)
-          stack.push([nx, ny])
-        }
-      }
-      if ((edges.left && edges.right) || (edges.top && edges.bottom)) return true
-    }
-  }
-  return false
+/** La muraille traverse la tuile et ne sort que par deux côtés opposés. L'autre paire reste sans w, pour coller à des rues. */
+function wallAxis (grid) {
+  const left = edgeLetters(grid, 'left')
+  const right = edgeLetters(grid, 'right')
+  const top = edgeLetters(grid, 'top')
+  const bottom = edgeLetters(grid, 'bottom')
+  const horizontal = left.join('') === right.join('') && left.includes('w') && !top.includes('w') && !bottom.includes('w')
+  const vertical = top.join('') === bottom.join('') && top.includes('w') && !left.includes('w') && !right.includes('w')
+  if (horizontal) return 'h'
+  if (vertical) return 'v'
+  return null
 }
 const validCells = (cells) => Array.isArray(cells) && cells.length === 3 && cells.every((row) => /^[sbw]{3}$/.test(row))
 
@@ -115,47 +96,99 @@ export function collectTokenAssets (packs) {
   return byRole
 }
 
-export function solveLayout (candidates, { cols, rows }, random) {
+/** Bande de murailles d'un bord à l'autre : `cols` tuiles dans une rangée, ou `rows` tuiles dans une colonne. */
+function seedWallSpan (candidates, { cols, rows }, random) {
   const total = cols * rows
-  if (new Set(candidates.map((c) => c.key)).size < total) return null
+  for (const axis of shuffle(['h', 'v'], random)) {
+    const need = axis === 'h' ? cols : rows
+    const pool = []
+    const seen = new Set()
+    for (const candidate of candidates) {
+      if (seen.has(candidate.key)) continue
+      if (!candidate.variants.some((variant) => wallAxis(variant.grid) === axis)) continue
+      seen.add(candidate.key)
+      pool.push(candidate)
+    }
+    if (pool.length < need) continue
+    const lines = shuffle([...Array(axis === 'h' ? rows : cols).keys()], random)
+    for (const line of lines) {
+      const chosen = shuffle(pool, random).slice(0, need)
+      const placed = Array(total).fill(null)
+      const used = new Set()
+      let ok = true
+      for (let step = 0; step < need && ok; step++) {
+        const index = axis === 'h' ? line * cols + step : step * cols + line
+        const previous = axis === 'h' ? (step ? placed[index - 1] : null) : (step ? placed[index - cols] : null)
+        const variant = shuffle(
+          chosen[step].variants.filter((item) => wallAxis(item.grid) === axis),
+          random
+        ).find((item) => (
+          axis === 'h'
+            ? !previous || fitsLeft(previous.grid, item.grid)
+            : !previous || fitsTop(previous.grid, item.grid)
+        ))
+        if (!variant) ok = false
+        else {
+          used.add(chosen[step].key)
+          placed[index] = { path: chosen[step].path, rotation: variant.rotation, grid: variant.grid }
+        }
+      }
+      if (ok) return { placed, used }
+    }
+  }
+  return null
+}
+
+function searchLayout (candidates, { cols, rows }, random, preset) {
+  const total = cols * rows
   const options = candidates.flatMap((c) => c.variants.map((v) => ({ c, v })))
-  // Plan raccordé mais dont les murailles ne traversent pas la carte : rendu si rien de mieux n'est trouvé.
-  let fallback = null
-  let fallbackAttempt = 0
 
   for (let attempt = 0; attempt < LAYOUT_ATTEMPTS; attempt++) {
-    if (fallback && attempt - fallbackAttempt > WALL_EXTRA_ATTEMPTS) break
     let budget = NODE_BUDGET
-    const used = new Set()
-    const placed = []
+    const used = new Set(preset?.used || [])
+    const placed = preset ? preset.placed.slice() : []
 
     const search = (index) => {
-      if (index === total) {
-        if (!hasWalls(placed) || wallsSpanMap(placed, { cols, rows })) return true
-        if (!fallback) {
-          fallback = placed.slice(0, total)
-          fallbackAttempt = attempt
-        }
-        return false
+      if (index === total) return true
+      if (placed[index]) {
+        const left = index % cols ? placed[index - 1]?.grid : null
+        const top = index >= cols ? placed[index - cols]?.grid : null
+        if ((left && !fitsLeft(left, placed[index].grid)) || (top && !fitsTop(top, placed[index].grid))) return false
+        return search(index + 1)
       }
       if (budget-- <= 0) return false
-      const left = index % cols ? placed[index - 1].grid : null
-      const top = index >= cols ? placed[index - cols].grid : null
+      const left = index % cols ? placed[index - 1]?.grid : null
+      const top = index >= cols ? placed[index - cols]?.grid : null
       for (const { c, v } of shuffle(options, random)) {
         if (used.has(c.key)) continue
+        if (preset && v.grid.some((row) => row.includes('w'))) continue
         if (left && !fitsLeft(left, v.grid)) continue
         if (top && !fitsTop(top, v.grid)) continue
         used.add(c.key)
         placed[index] = { path: c.path, rotation: v.rotation, grid: v.grid }
         if (search(index + 1)) return true
         used.delete(c.key)
+        placed[index] = null
       }
       return false
     }
 
     if (search(0)) return placed.slice(0, total)
   }
-  return fallback
+  return null
+}
+
+export function solveLayout (candidates, { cols, rows }, random) {
+  if (new Set(candidates.map((c) => c.key)).size < cols * rows) return null
+  // Pas obligatoire. Si on en pose une, la bande va d'un bord à l'autre : la 3e tuile d'une rangée est aussi un mur.
+  if (random() < 0.5) {
+    const preset = seedWallSpan(candidates, { cols, rows }, random)
+    if (preset) {
+      const laid = searchLayout(candidates, { cols, rows }, random, preset)
+      if (laid) return laid
+    }
+  }
+  return searchLayout(candidates, { cols, rows }, random, null)
 }
 
 const NEIGHBORS = [[-1, 0], [1, 0], [0, -1], [0, 1]]
@@ -420,7 +453,8 @@ export function placeTokens (mission, layout, format, tokenAssets, random, stric
   placements.push(...doors)
   counts.door = doors.length
 
-  if (![...requires].every((role) => counts[role] > 0)) return null
+  const satisfied = (role) => (counts[role] > 0) || (role === 'start' && !tokenAssets[role]?.length)
+  if (![...requires].every(satisfied)) return null
   return { placements, counts }
 }
 
@@ -473,9 +507,16 @@ export function buildMissionText (mission, { counts, hidden, rolls, survivorName
 export async function generateScenario ({ packs, tileSize, locale, measure, random = Math.random }) {
   const lang = locale === 'en' ? 'en' : 'fr'
   const candidates = collectTileCandidates(packs)
+  if (!candidates.length) {
+    const hasTiles = packs.some((pack) => pack.assets?.[TILE_CATEGORY]?.length)
+    return hasTiles ? { reason: 'noCells' } : null
+  }
   const tokenAssets = collectTokenAssets(packs)
+  if (tokenAssets.spawn?.some((asset) => /spawn-red/i.test(asset.path))) {
+    tokenAssets.spawn = tokenAssets.spawn.filter((asset) => /spawn-red/i.test(asset.path))
+  }
   const missions = shuffle(
-    catalog.missions.filter((m) => m.requires.every((role) => tokenAssets[role]?.length)),
+    catalog.missions.filter((m) => m.requires.every((role) => role === 'start' || tokenAssets[role]?.length)),
     random
   )
   if (!missions.length) return null
@@ -565,7 +606,7 @@ const measureImage = (path) =>
   })
 
 export async function runScenarioGenerator ({ packs, tileSize, locale }) {
-  const fantasy = packs.filter((pack) => getPackGameTypeFromPack(pack) === THEME)
+  const fantasy = packs.filter((pack) => getPackGameTypeFromPack(pack) === THEME && isPackEnabled(pack.id))
   const withAssets = await Promise.all(
     fantasy.map(async (pack) => {
       try {

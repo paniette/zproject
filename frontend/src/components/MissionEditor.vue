@@ -288,8 +288,8 @@ function clearMapImage () {
   mapStore.patchMission({ mapImageDataUrl: null })
 }
 
-function printPreview () {
-  printMissionPdf()
+async function printPreview () {
+  await printMissionPdf()
 }
 
 function exportScenarioJson () {

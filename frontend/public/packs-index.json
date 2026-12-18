@@ -3352,7 +3352,12 @@
               "270": "G-Zombicide-EE/01.tiles/37R.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sbs",
+              "sss",
+              "sss"
+            ]
           },
           {
             "name": "37V.png",
@@ -3365,7 +3370,12 @@
               "270": "G-Zombicide-EE/01.tiles/37V.png/r_270.png"
             },
             "max": null,
-            "pair": null
+            "pair": null,
+            "cells": [
+              "sss",
+              "sss",
+              "bss"
+            ]
           },
           {
             "name": "38R.png",
@@ -3380,8 +3390,8 @@
             "max": null,
             "pair": null,
             "cells": [
-              "sss",
-              "sbs",
+              "sws",
+              "sww",
               "sss"
             ]
           },

@@ -29,7 +29,7 @@
     "start": { "match": "^start|staring" },
     "exit": { "match": "^exit", "slot": "edge", "prefer": "edgeStreet", "flush": "mapEdge" },
     "survivor": { "match": "silhouette|survivor" },
-    "spawn": { "match": "^spawn-red", "slot": "edgeStreet", "max": 3, "flush": "mapEdge" },
+    "spawn": { "match": "^spawn-red|^spawn\\d", "slot": "edgeStreet", "max": 3, "flush": "mapEdge" },
     "door": { "match": "^door-closed-(red|blue|green)$" },
     "dome": { "match": "magic.?dome|dome" },
     "vault": { "match": "^vault-(purple|yellow)$" },
